@@ -263,7 +263,7 @@ nav{gap:clamp(16px,2vw,32px)}
 <section id="story"><h2 data-id="Perjalanan ilmiah saya">My scientific journey</h2><div class="stages"></div></section>
 <section id="about" class="split" data-page hidden><img id="portrait" hidden alt=""><div></div></section>
 
-<section id="journey" class="split" data-page hidden><h2 data-id="Linimasa akademik">Academic timeline</h2><div class="edu"></div></section>
+<section id="journey" class="split" data-page hidden><h2 data-id="Pengalaman">Experience</h2><div class="edu"></div></section>
 <section id="publications" class="split" data-page hidden><h2 data-id="Publikasi pilihan">Selected publications</h2><div class=""></div></section>
 
 <section id="conferences" class="split" data-page hidden><h2 data-id="Konferensi">Conferences</h2><div class=""></div></section>
@@ -448,7 +448,7 @@ theme.onclick = () => {
   setLight(light);
   try { localStorage.setItem('bayuTheme', light ? 'light' : 'dark'); } catch {}
 };
-function timeline(profile) {
+function workHistory(profile) {
   const dateKey = row => {
     const date = row.date.en || row.date;
     const start = date.split('–')[0].trim();
@@ -456,7 +456,7 @@ function timeline(profile) {
     const month = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ').indexOf(start.slice(0,3))+1;
     return year * 12 + month;
   };
-  return [...profile.experience,...profile.education].sort((a,b)=>dateKey(b)-dateKey(a));
+  return [...profile.experience].sort((a,b)=>dateKey(b)-dateKey(a));
 }
 const fixed = Array.from(document.querySelectorAll('[data-id]'), element => ({
   element, en: element.textContent, id: element.dataset.id
@@ -543,7 +543,7 @@ function render(profile, language) {
         mail.href = 'mailto:' + profile.email;
       }
     }
-    const items = section.id === 'journey' ? timeline(profile) : profile[section.id] || [];
+    const items = section.id === 'journey' ? workHistory(profile) : profile[section.id] || [];
     for (const [index,item] of items.entries()) {
       if (item.url && section.id === 'profiles') {
         const url = new URL(item.url);
