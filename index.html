@@ -54,7 +54,10 @@ details p{margin-top:15px}
 h3{font-size:1.25rem}
 .edu p,footer{color:#aabbcc;font-size:1rem}
 .profiles{display:flex;align-items:center;flex-wrap:wrap;gap:25px}
-.profiles a{color:#70efdc;border-bottom:1px solid;padding-bottom:3px}
+.profiles a{color:#70efdc;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%}
+.profiles a:hover,.profiles a:focus-visible{background:#70efdc25}
+.light .profiles a:hover,.light .profiles a:focus-visible{background:#006e661a}
+.profiles svg{display:block;width:28px;height:28px}
 footer{padding:26px 0;font-size:.875rem}
 
 @media(max-width:900px){nav{gap:18px}
@@ -127,7 +130,8 @@ h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.04em}
 #theme{font-size:1.45rem;line-height:1;width:40px;height:40px;border-radius:50%;border:1px solid #ffffff45}
 #theme:hover{background:#81969933}
 #portrait{width:145px;height:165px;object-fit:cover;border-radius:12px;margin:24px 0}
-#profiles .profiles{gap:16px 24px}
+#profiles .profiles{gap:12px clamp(6px,1.3vw,20px)}
+@media(max-width:450px){#profiles .profiles{column-gap:0;justify-content:space-between}}
 .profiles p{width:100%;margin-bottom:10px}
 #research h3{color:#70efdc}
 #research .entry p,#beyond p{line-height:1.7}
@@ -289,6 +293,25 @@ const sketches = [
   '<path d="M10 9L48 45L10 81M144 9L106 45L144 81"/><path class="accent" stroke-dasharray="5 5" d="M48 45H106"/><path d="M24 15L30 28L17 24M23 58L35 57L33 69M119 23L132 20L129 32M125 72L120 58L133 62"/><circle cx="48" cy="45" r="2"/><circle cx="106" cy="45" r="2"/>',
   '<g opacity=".5"><circle cx="76" cy="45" r="41"/><circle cx="76" cy="45" r="34" stroke-dasharray="5 3"/><circle cx="76" cy="45" r="21"/></g><path d="M76 45Q92 30 130 22M76 45Q97 37 119 10M76 45Q58 50 18 78M76 45Q50 50 32 81M76 45Q59 23 26 25M76 45Q106 46 105 78M76 45Q66 31 77 13"/><path class="accent" d="M13 69L76 45L132 11M76 45L113 34"/>'
 ];
+// Static inline artwork keeps all links usable without an icon font or CDN.
+const profileIcons = {
+  Email: '<g fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round"><rect x="1.5" y="4" width="21" height="16" rx="2.5"/><path d="m2 6 10 7.5L22 6"/></g>',
+  Scopus: '<rect x="1" y="1" width="22" height="22" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" d="M11 7.9C9 5.6 5 6.6 5 9c0 3.2 6.4 1.9 6.4 5.5 0 2.9-4.7 3.7-6.9 1M19.5 10.6a3.65 3.65 0 1 0 0 5.5"/>',
+  'INSPIRE-HEP': '<ellipse cx="12" cy="12" rx="12.4" ry="5.3" transform="rotate(-38 12 12)" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="12.6" cy="4.3" r="2.15"/><path d="M10.3 8h4.5l-1.6 10.6q-.2 1.5 1.6.4l.6 1.1c-4 3-6.7 1.7-6.1-1.8L10.8 10H9.2z"/><circle cx="20.6" cy="11.1" r="1.8"/>',
+  ORCID: '<path fill-rule="evenodd" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24ZM6.4 5.3a1.08 1.08 0 1 0 0 2.16 1.08 1.08 0 0 0 0-2.16ZM5.6 8.6h1.6v10H5.6zM9.6 8.6h4.1c7.4 0 7.4 10 0 10H9.6zm1.6 1.4v7.2h2.4c5.3 0 5.3-7.2 0-7.2z"/>',
+  'Google Scholar': '<path d="M12 0 0 9.5l4.9 4A8.05 8.05 0 0 1 12 9.2a8.05 8.05 0 0 1 7.1 4.3l4.9-4Z"/><circle cx="12" cy="17.2" r="6.8"/>',
+  GitHub: '<path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.82-.26.82-.58v-2.24c-3.34.73-4.04-1.42-4.04-1.42-.55-1.4-1.34-1.77-1.34-1.77-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.32c0 .32.22.7.83.58A12 12 0 0 0 12 .3Z"/>'
+};
+function setProfileIcon(link, key, label) {
+  link.title = label;
+  link.setAttribute('aria-label',label);
+  if (Object.hasOwn(profileIcons,key)) {
+    link.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">' + profileIcons[key] + '</svg>';
+  } else {
+    link.style.width = 'auto';
+  }
+}
+
 function render(profile, language) {
   const translate = value => typeof value === 'string' ? value : value[language] || value.en;
   const add = (parent, tag, value, className = '') => {
@@ -329,6 +352,7 @@ function render(profile, language) {
       if (profile.contact) add(container, 'p', profile.contact);
       if (profile.email) {
         const mail = add(container, 'a', profile.email);
+        setProfileIcon(mail, 'Email', 'Email: ' + profile.email);
         mail.href = 'mailto:' + profile.email;
       }
     }
@@ -338,6 +362,7 @@ function render(profile, language) {
         const url = new URL(item.url);
         if (url.protocol !== 'https:') continue;
         const link = add(container, 'a', item.label);
+        setProfileIcon(link, item.label, translate(item.label));
         link.href = url.href;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
