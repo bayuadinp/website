@@ -190,30 +190,58 @@ section[data-page] h2{max-width:10em}
 section:focus,h1:focus{outline:none}
 @media(max-width:850px){nav{gap:5px 3px}}
 @media(max-width:720px){section[data-page]{padding-top:36px}section[data-page] h2{max-width:none}main{min-height:calc(100svh - 210px)}}
+
+nav{gap:clamp(16px,2vw,32px)}
+.hero{min-height:0;padding:clamp(36px,4vw,60px) 0 48px}
+.question{margin:26px 0 20px;font-size:clamp(2.1rem,3.7vw,3.75rem)}
+.links{margin-top:26px}
+.art{opacity:.83}
+#overview{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 36px;background:#829eb512;border:1px solid #829eb52c;border-radius:14px}
+#overview a{display:grid;gap:6px;padding:24px clamp(18px,2.2vw,36px);border-radius:12px}
+#overview a+a{border-left:1px solid #829eb531;border-top-left-radius:0;border-bottom-left-radius:0}
+#overview a:hover,#overview a:focus-visible{background:#6ae2d019}
+#overview strong{font-size:1.16rem;letter-spacing:-.025em}
+#overview span{color:#bfd0df;font-size:1rem}
+#overview span:first-of-type{font-size:.88rem;color:#70efdc}
+.light #overview span{color:#314c5b}
+.light #overview span:first-of-type{color:#006e66}
+#journey,#skills,#story{border-top:1px solid #829eb540}
+.stages .entry:target h3{color:#70efdc}
+.light .stages .entry:target h3{color:#006e66}
+@media(max-width:1000px){nav{gap:13px;font-size:.86rem}}
+@media(max-width:850px){nav{display:flex;flex-wrap:wrap;justify-content:center;gap:3px 20px}.art{top:0}#overview a{padding:16px 12px}#overview strong{font-size:1.03rem}}
+@media(max-width:720px){nav{font-size:.84rem;gap:3px 14px}.hero{padding:25px 0 0}.question{font-size:clamp(1.9rem,8vw,2.9rem);margin:22px 0 16px}.art{height:min(61vw,300px);margin-top:0}.caption{bottom:7px}#overview{grid-template-columns:1fr;margin:15px 0 28px}#overview a{padding:14px 16px;grid-template-columns:1fr auto;align-items:center;gap:3px 8px}#overview a+a{border-left:none;border-top:1px solid #829eb531}#overview span:first-of-type{font-size:.78rem}#overview span:last-child{grid-column:1/-1;font-size:.92rem}}
+@media(max-width:380px){#overview a{grid-template-columns:1fr;gap:4px}nav{gap:3px 10px}}
 </style>
 </head><body>
-<header id="top"><nav><a href="#top" data-id="Beranda">Home</a><a href="#journey" data-id="Linimasa">Timeline</a><a href="#publications" data-id="Publikasi">Publications</a><a href="#conferences" data-id="Konferensi">Conferences</a><a href="#beyond" data-id="Di luar fisika">Beyond physics</a><a href="#profiles" data-id="Kontak">Connect</a></nav><div class="controls"><button id="theme" aria-label="Light mode" aria-pressed="false">☼</button><div class="lang"><button aria-pressed="true" lang="en">EN</button><button aria-pressed="false" lang="id">ID</button></div></div></header>
+<header id="top"><nav><a href="#top" data-id="Beranda">Home</a><a href="#profile" data-id="Profil">Profile</a><a href="#research" data-id="Riset">Research</a><a href="#publications" data-id="Publikasi">Publications</a><a href="#conferences" data-id="Konferensi">Conferences</a><a href="#beyond" data-id="Di luar fisika">Beyond physics</a><a href="#profiles" data-id="Kontak">Connect</a></nav><div class="controls"><button id="theme" aria-label="Light mode" aria-pressed="false">☼</button><div class="lang"><button aria-pressed="true" lang="en">EN</button><button aria-pressed="false" lang="id">ID</button></div></div></header>
 <main>
 <p id="status" role="status">Loading profile…</p>
 
 <section class="hero"><div class="copy"><h1></h1><div class="affiliation"></div><blockquote class="question"></blockquote>
 <p></p>
-<div class="links"><a href="#story" data-id="Perjalanan ilmiah">My scientific journey</a><a href="#research" data-id="Riset saat ini">Current research</a></div></div><div class="art"><canvas aria-hidden="true"></canvas></div><div class="caption" data-id="Ilustrasi · Lintasan partikel">Illustration · Particle tracks</div></section>
+<div class="links"><a href="#profile" data-id="Tentang saya">About me</a><a href="#research" data-id="Riset saat ini">Current research</a></div></div><div class="art"><canvas aria-hidden="true"></canvas></div><div class="caption" data-id="Ilustrasi · Lintasan partikel">Illustration · Particle tracks</div></section>
+<div id="overview">
+<a href="#theory"><strong data-id="Teori">Theory</strong><span data-id="S1 · ITB">BSc · ITB</span><span data-id="Model Higgs komposit">Composite Higgs models</span></a>
+<a href="#phenomenology"><strong data-id="Fenomenologi">Phenomenology</strong><span data-id="S2 · ITB">MSc · ITB</span><span data-id="Prediksi pada energi rendah">Low-energy predictions</span></a>
+<a href="#experiment"><strong data-id="Eksperimen">Experiment</strong><span data-id="S3 · Korea University">PhD · Korea University</span><span data-id="Charmonia di dalam jet">Charmonia inside jets</span></a>
+</div>
 
-<section id="story"><h2 data-id="Perjalanan ilmiah saya">My scientific journey</h2><div class="stages"></div></section>
-<section id="about" class="split"><aside><h2 data-id="Tentang saya">About me</h2><img id="portrait" hidden alt=""></aside><div></div></section>
+<section id="research" class="split" data-page hidden><h2 data-id="Minat riset">Research interests</h2><div></div></section>
+<section id="story" data-page hidden><h2 data-id="Perjalanan ilmiah saya">My scientific journey</h2><div class="stages"></div></section>
+<section id="about" class="split" data-page hidden><aside><h2 data-id="Tentang saya">About me</h2><img id="portrait" hidden alt=""></aside><div></div></section>
 
-<section id="research" class="split"><h2 data-id="Minat riset">Research interests</h2><div></div></section>
+
 
 <section id="journey" class="split" data-page hidden><h2 data-id="Linimasa akademik">Academic timeline</h2><div class="edu"></div></section>
 <section id="publications" class="split" data-page hidden><h2 data-id="Publikasi pilihan">Selected publications</h2><div class=""></div></section>
 
 <section id="conferences" class="split" data-page hidden><h2 data-id="Konferensi">Conferences</h2><div class=""></div></section>
 
-<section id="skills" class="split"><h2 data-id="Keahlian">Skills</h2><div class=""></div></section>
+<section id="skills" class="split" data-page hidden><h2 data-id="Keahlian">Skills</h2><div class=""></div></section>
 
 <section id="beyond" class="split" data-page hidden><h2 data-id="Di luar fisika">Beyond physics</h2><div></div></section>
-<section id="profiles" class="split"><h2 data-id="Mari terhubung">Connect</h2><div class="profiles"></div></section></main>
+<section id="profiles" class="split" data-page hidden><h2 data-id="Mari terhubung">Connect</h2><div class="profiles"></div></section></main>
 <footer><span></span><a href="#top" data-id="Kembali ke atas">Back to top</a></footer>
 
 <script>
@@ -369,6 +397,7 @@ function render(profile, language) {
       } else if (item.title) {
         const row = add(container, 'div', null, 'entry');
         if (section.id === 'story' && sketches[index]) {
+          row.id = ['theory','phenomenology','experiment'][index];
           row.innerHTML = '<svg viewBox="0 0 154 90" aria-hidden="true" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="1.6">' + sketches[index] + '</svg>';
         }
         if (item.date) add(row, 'span', item.date, 'stamp');
@@ -381,31 +410,40 @@ function render(profile, language) {
   }
 }
 
-// The four secondary views have stable links. Other hashes point into Home.
+// Keep old section links working alongside the Profile and Research tabs.
 function showView(move = true) {
   const key = location.hash.slice(1);
-  const target = document.getElementById(key);
-  const page = target?.matches('main > section[data-page]') ? target : null;
+  const stages = ['theory','phenomenology','experiment'];
+  const groups = {
+    profile: ['about','journey','skills'],
+    research: ['story','research'],
+    publications: ['publications'],
+    conferences: ['conferences'],
+    beyond: ['beyond'],
+    profiles: ['profiles']
+  };
+  const view = stages.includes(key) ? 'research' :
+    Object.keys(groups).find(name => name === key || groups[name].includes(key)) || 'top';
+  const ids = groups[view] || [];
   for (const section of document.querySelectorAll('main > section')) {
-    section.hidden = page ? section !== page : section.hasAttribute('data-page');
+    section.hidden = view === 'top' ? section.hasAttribute('data-page') : !ids.includes(section.id);
   }
-  const active = page ? key : key === 'profiles' ? key : 'top';
+  select('#overview').hidden = view !== 'top';
   for (const link of document.querySelectorAll('nav a')) {
-    if (link.hash === '#' + active) link.setAttribute('aria-current',page || active === 'top' ? 'page' : 'location');
+    if (link.hash === '#' + view) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   }
   const home = select('footer a');
-  const indonesian = document.documentElement.lang === 'id';
-  home.textContent = page ? (indonesian ? 'Kembali ke beranda' : 'Back home') :
-    (indonesian ? 'Kembali ke atas' : 'Back to top');
+  const id = document.documentElement.lang === 'id';
+  home.textContent = view === 'top' ? (id ? 'Kembali ke atas' : 'Back to top') :
+    (id ? 'Kembali ke beranda' : 'Back home');
   document.title = select('h1').textContent + ' | ' +
-    (page ? page.querySelector('h2').textContent : select('.affiliation').textContent);
+    (view === 'top' ? select('.affiliation').textContent : select('nav a[aria-current]').textContent);
   if (!move) return;
-  const destination = target?.matches('main > section') && !page ? target : null;
-  const focus = page || destination || select('h1');
+  const focus = document.getElementById(key === 'profile' ? 'about' : key) || select('h1');
   focus.tabIndex = -1;
   if (key) focus.focus({preventScroll:true});
-  if (destination) destination.scrollIntoView({behavior:'instant'});
+  if (stages.includes(key) || ['journey','skills','story'].includes(key)) focus.scrollIntoView({behavior:'instant',block:stages.includes(key) ? 'center' : 'start'});
   else window.scrollTo({top:0,behavior:'instant'});
 }
 
