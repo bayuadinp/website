@@ -153,10 +153,10 @@ html.light body{background:#f7faf9;color:#102938}
 
 .hero{padding:58px 0 68px}
 .stages{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-top:42px}
-.stages .entry{position:relative;margin:0}
+.stages .entry{position:relative;margin:0;min-width:0;container-type:inline-size}
 .stages .entry+.entry:before{content:'';position:absolute;left:-6.5%;top:0;bottom:0;border-left:1px solid #81969955}
 .stages svg{display:block;width:152px;height:90px;color:#70efdc;margin-bottom:24px}
-.stages .stamp{font-size:.84rem;line-height:1.5}
+.stages .stamp{font:500 .875rem/1.5 Arial,sans-serif;font-size:min(.94rem,4.75cqi);white-space:nowrap;font-variant-numeric:tabular-nums}
 .stages h3{font:normal clamp(1.6rem,2.45vw,2.6rem)/1.2 Georgia,serif;letter-spacing:-.04em;margin:9px 0 14px}
 .stages p{font-size:1.06rem;line-height:1.65;color:#ccd7e6}
 .light .stages p{color:#314c5b}
