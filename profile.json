@@ -19,8 +19,8 @@
   "story": [
     {
       "date": {
-        "en": "BSc · ITB · 2011–2015",
-        "id": "S1 · ITB · 2011–2015"
+        "en": "BSc · Institut Teknologi Bandung · 2011–2015",
+        "id": "S1 · Institut Teknologi Bandung · 2011–2015"
       },
       "title": {
         "en": "Theory",
@@ -33,8 +33,8 @@
     },
     {
       "date": {
-        "en": "MSc · ITB · 2015–2017",
-        "id": "S2 · ITB · 2015–2017"
+        "en": "MSc · Institut Teknologi Bandung · 2015–2017",
+        "id": "S2 · Institut Teknologi Bandung · 2015–2017"
       },
       "title": {
         "en": "Phenomenology",
@@ -167,44 +167,7 @@
       }
     }
   ],
-  "education": [
-    {
-      "date": {
-        "en": "2023 – present",
-        "id": "2023 – sekarang"
-      },
-      "title": {
-        "en": "PhD in Physics · Korea University",
-        "id": "Doktor Fisika · Korea University"
-      },
-      "description": {
-        "en": "Under the supervision of Prof. Byungsik Hong, I study how much of a jet’s momentum is carried by charmonia.",
-        "id": "Di bawah bimbingan Prof. Byungsik Hong, saya meneliti seberapa besar bagian momentum jet yang dibawa oleh charmonia."
-      }
-    },
-    {
-      "date": "2015 – 2017",
-      "title": {
-        "en": "MSc in Physics · Institut Teknologi Bandung",
-        "id": "Magister Fisika · Institut Teknologi Bandung"
-      },
-      "description": {
-        "en": "For my master’s thesis, I studied the low-energy predictions of the minimal composite Higgs model with Jusak Sali Kosasih, PhD.",
-        "id": "Dalam tesis saya, saya mengkaji prediksi model Higgs komposit minimal pada energi rendah di bawah bimbingan Jusak Sali Kosasih, Ph.D."
-      }
-    },
-    {
-      "date": "2011 – 2015",
-      "title": {
-        "en": "BSc in Physics · Institut Teknologi Bandung",
-        "id": "Sarjana Fisika · Institut Teknologi Bandung"
-      },
-      "description": {
-        "en": "My undergraduate thesis explored whether the minimal composite Higgs model could explain the hierarchy problem. My advisor was Jusak Sali Kosasih, PhD.",
-        "id": "Skripsi saya membahas kemungkinan model Higgs komposit minimal sebagai solusi masalah hierarki, dengan bimbingan Jusak Sali Kosasih, Ph.D."
-      }
-    }
-  ],
+  "education": [],
   "publications": [
     {
       "date": "2024",
