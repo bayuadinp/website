@@ -8,12 +8,12 @@
     "id": "Fisika partikel eksperimental"
   },
   "tagline": {
-    "en": "From equations to observations",
-    "id": "Dari persamaan ke pengamatan"
+    "en": "“How do we know quarks exist if we cannot see them directly?”",
+    "id": "“Bagaimana kita tahu quark itu ada jika kita tidak bisa melihatnya secara langsung?”"
   },
   "intro": {
-    "en": "In high school, I asked my teacher, “How do we know quarks exist if we can’t see them directly?” For my PhD at Korea University, I now use CMS data from CERN to study how quarks form particles.",
-    "id": "Saat SMA, saya bertanya kepada guru saya, “Bagaimana kita tahu quark itu ada kalau kita tidak bisa melihatnya langsung?” Kini, dalam riset doktoral di Korea University, saya menggunakan data CMS di CERN untuk mempelajari bagaimana quark membentuk partikel."
+    "en": "A simple question that sparked my journey into physics, taking me from theoretical physics, through phenomenology, to one of the world's largest particle physics experiments at CERN.",
+    "id": "Pertanyaan sederhana ini mengawali perjalanan saya dari fisika teori ke fenomenologi, lalu ke CERN, tempat saya bergabung dalam salah satu eksperimen fisika partikel terbesar di dunia."
   },
   "photo": "",
   "story": [
@@ -299,5 +299,9 @@
       "label": "GitHub",
       "url": "https://github.com/bayuadinp"
     }
-  ]
+  ],
+  "affiliation": {
+    "en": "PhD student in physics · Korea University, Seoul",
+    "id": "Mahasiswa doktoral fisika · Korea University, Seoul"
+  }
 }
