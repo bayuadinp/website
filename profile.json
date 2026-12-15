@@ -303,5 +303,15 @@
   "affiliation": {
     "en": "PhD student in physics · Korea University, Seoul",
     "id": "Mahasiswa doktoral fisika · Korea University, Seoul"
+  },
+  "home": {
+    "about": {
+      "en": "I’m an Indonesian physicist based in Seoul. My path took me from studying the Higgs boson at Institut Teknologi Bandung to analyzing proton collisions with the CMS Collaboration at CERN.",
+      "id": "Saya fisikawan asal Indonesia yang tinggal di Seoul. Di Institut Teknologi Bandung, saya mempelajari boson Higgs. Kini saya menganalisis data tumbukan proton bersama Kolaborasi CMS di CERN."
+    },
+    "research": {
+      "en": "How do a charm quark and its antiquark form a J/ψ? I study the strong interaction by measuring how the J/ψ shares a jet’s momentum with the particles around it.",
+      "id": "Bagaimana quark charm dan antikuarknya membentuk J/ψ? Saya mempelajari interaksi kuat dengan mengukur pembagian momentum jet antara J/ψ dan partikel lain di sekitarnya."
+    }
   }
 }
