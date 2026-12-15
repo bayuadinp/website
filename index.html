@@ -215,6 +215,15 @@ nav{gap:clamp(16px,2vw,32px)}
 #message .compose:hover{filter:brightness(.93)}
 #notice:empty{display:none}
 @media(max-width:720px){#profiles>.compose,#message{margin-top:22px}.actions{gap:10px}.actions button{font-size:.9rem;padding:10px}}
+#highlights{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,95px);padding:54px 0}
+#highlights article{display:flex;flex-direction:column;align-items:flex-start}
+#highlights h2{font-size:clamp(2rem,3vw,2.8rem);margin:0 0 18px}
+#highlights p{font-size:1.1rem;line-height:1.65;color:#ccd7e6;margin:0 0 22px;max-width:52ch}
+#highlights a{margin-top:auto;color:#70efdc;border-bottom:1px solid currentColor;font-weight:600;padding:4px 0}
+#highlights a:hover{border-bottom-width:2px;padding-bottom:3px}
+.light #highlights p{color:#314c5b}
+.light #highlights a{color:#006e66}
+@media(max-width:720px){#highlights{grid-template-columns:1fr;gap:32px;padding:38px 0}#highlights p{font-size:1.04rem;margin-bottom:12px}}
 </style>
 </head><body>
 <header id="top"><nav><a href="#top" data-id="Beranda">Home</a><a href="#profile" data-id="Profil">Profile</a><a href="#research" data-id="Riset">Research</a><a href="#publications" data-id="Publikasi">Publications</a><a href="#conferences" data-id="Konferensi">Conferences</a><a href="#beyond" data-id="Di luar fisika">Beyond physics</a><a href="#profiles" data-id="Kontak">Connect</a></nav><div class="controls"><button id="theme" aria-label="Light mode" aria-pressed="false">☼</button><div class="lang"><button aria-pressed="true" lang="en">EN</button><button aria-pressed="false" lang="id">ID</button></div></div></header>
@@ -227,6 +236,10 @@ nav{gap:clamp(16px,2vw,32px)}
 
 
 <section id="research" class="split" data-page hidden><h2 data-id="Minat riset">Research interests</h2><div></div></section>
+<section id="highlights">
+<article><h2 data-id="Tentang saya">About me</h2><p id="aboutSummary"></p><a href="#profile" data-id="Baca profil lengkap">Read full profile</a></article>
+<article><h2 data-id="Minat riset">Research interests</h2><p id="researchSummary"></p><a href="#research" data-id="Jelajahi riset saya">Explore my research</a></article>
+</section>
 <section id="story"><h2 data-id="Perjalanan ilmiah saya">My scientific journey</h2><div class="stages"></div></section>
 <section id="about" class="split" data-page hidden><aside><h2 data-id="Tentang saya">About me</h2><img id="portrait" hidden alt=""></aside><div></div></section>
 
@@ -387,7 +400,10 @@ function render(profile, language) {
   select('footer span').textContent = '© ' + profile.name.join(' ');
 
   select('.copy p').textContent = translate(profile.intro);
+  select('#aboutSummary').textContent = translate(profile.home?.about || profile.about[0]);
+  select('#researchSummary').textContent = translate(profile.home?.research || profile.research[0].description);
   for (const section of document.querySelectorAll('section[id]')) {
+    if (section.id === 'highlights') continue;
     const container = section.querySelector('div');
     container.replaceChildren();
     if (section.id === 'profiles') {
