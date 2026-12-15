@@ -3,27 +3,71 @@
     "Bayu Adi",
     "Nugraha Putra"
   ],
-  "greeting": {
-    "en": "Hi, I’m Bayu.",
-    "id": "Halo, saya Bayu."
-  },
   "field": {
     "en": "Experimental particle physics",
     "id": "Fisika partikel eksperimental"
   },
+  "tagline": {
+    "en": "From equations to observations",
+    "id": "Dari persamaan ke pengamatan"
+  },
   "intro": {
-    "en": "I’m an Indonesian physicist and a PhD student at Korea University in Seoul. I use data from the CMS experiment at CERN to study how quarks come together to form particles.",
-    "id": "Saya fisikawan asal Indonesia dan mahasiswa doktoral di Korea University, Seoul. Dengan data eksperimen CMS di CERN, saya meneliti bagaimana quark bergabung membentuk partikel."
+    "en": "I began by asking what the Higgs boson might be made of. Today, as a PhD student at Korea University, I study how quarks form particles in collisions recorded by CMS at CERN.",
+    "id": "Dulu saya bertanya apa yang mungkin menyusun boson Higgs. Kini, sebagai mahasiswa doktoral di Korea University, saya meneliti bagaimana quark membentuk partikel dalam tumbukan yang direkam CMS di CERN."
   },
   "photo": "",
-  "about": [
+  "story": [
     {
-      "en": "My first research question at Institut Teknologi Bandung was whether the Higgs boson might itself be made of smaller particles. I explored that idea through theoretical models, first as an undergraduate and then during my master’s degree.",
-      "id": "Saat mulai meneliti di Institut Teknologi Bandung, saya bertanya apakah boson Higgs tersusun dari partikel yang lebih kecil. Saya mendalami pertanyaan itu lewat model teori sejak mengerjakan skripsi hingga menyelesaikan tesis."
+      "date": {
+        "en": "BSc · ITB · 2011–2015",
+        "id": "S1 · ITB · 2011–2015"
+      },
+      "title": {
+        "en": "Theory",
+        "id": "Teori"
+      },
+      "description": {
+        "en": "Could the Higgs boson have an internal structure? For my undergraduate thesis, I explored whether the minimal composite Higgs model could explain why the Higgs mass stays so small compared with much higher energy scales.",
+        "id": "Mungkinkah boson Higgs memiliki struktur internal? Dalam skripsi, saya mengkaji apakah model Higgs komposit minimal dapat menjelaskan mengapa massa Higgs tetap kecil dibandingkan dengan skala energi yang jauh lebih tinggi."
+      }
     },
     {
-      "en": "During an internship at KAIST, I explored how axions might account for dark matter. My path then took me to BATAN and BRIN in Indonesia, and eventually to Seoul. For my PhD, I turned to experimental physics. Now I ask what the particles we see together after a collision can tell us about how they formed.",
-      "id": "Saat magang di KAIST, saya mempelajari aksion sebagai kandidat materi gelap. Perjalanan saya berlanjut ke BATAN dan BRIN di Indonesia, lalu ke Seoul. Saat memulai studi doktoral, saya beralih ke fisika eksperimen. Kini saya meneliti apa yang bisa kita pelajari tentang pembentukan partikel dari partikel lain yang muncul bersamanya setelah tumbukan."
+      "date": {
+        "en": "MSc · ITB · 2015–2017",
+        "id": "S2 · ITB · 2015–2017"
+      },
+      "title": {
+        "en": "Phenomenology",
+        "id": "Fenomenologi"
+      },
+      "description": {
+        "en": "If the Higgs is composite, what could we measure to find out? I studied the low-energy predictions of the same model, connecting the equations in my undergraduate work to quantities an experiment could measure.",
+        "id": "Jika Higgs memang tersusun dari partikel lain, apa yang bisa kita ukur untuk mengetahuinya? Saya mempelajari prediksi model yang sama pada energi rendah, menghubungkan persamaan dalam skripsi saya dengan besaran yang bisa diukur dalam eksperimen."
+      }
+    },
+    {
+      "date": {
+        "en": "PhD · Korea University · 2023–present",
+        "id": "S3 · Korea University · 2023–sekarang"
+      },
+      "title": {
+        "en": "Experiment",
+        "id": "Eksperimen"
+      },
+      "description": {
+        "en": "What can a jet tell us about how a J/ψ formed? I now start with proton collisions recorded by CMS. I measure the fraction of the jet’s momentum carried by the J/ψ and compare the distribution with simulations.",
+        "id": "Apa yang bisa kita pelajari dari sebuah jet tentang pembentukan J/ψ? Kini saya mulai dari data tumbukan proton yang direkam CMS. Saya mengukur fraksi momentum jet yang dibawa J/ψ dan membandingkan distribusinya dengan simulasi."
+      }
+    }
+  ],
+  "about": [
+    {
+      "en": "I’m an Indonesian physicist based in Seoul. The turning point for me came during my master’s at Institut Teknologi Bandung, when I started asking how an experiment could distinguish one theory from another.",
+      "id": "Saya fisikawan asal Indonesia yang kini tinggal di Seoul. Saat menempuh studi magister di Institut Teknologi Bandung, saya mulai bertanya bagaimana sebuah eksperimen bisa membedakan satu teori dari teori lainnya."
+    },
+    {
+      "en": "That question still guides me, even though I’ve moved from Higgs physics to the strong interaction. When I compare a simulation with data, I want to know which features of the collision the model captures and where it falls short.",
+      "id": "Pertanyaan itu masih menjadi pegangan saya, meski fokus riset saya beralih dari fisika Higgs ke interaksi kuat. Saat membandingkan simulasi dengan data, saya ingin memahami aspek tumbukan mana yang berhasil dijelaskan model dan di mana batas kemampuannya."
     }
   ],
   "research": [
