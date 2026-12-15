@@ -121,7 +121,7 @@ nav{font-size:clamp(.79rem,3.5vw,.95rem)}
 
 
 h1{font:normal clamp(4rem,7.6vw,7.7rem)/1.05 Georgia,serif;letter-spacing:-.065em;margin-bottom:12px}
-.fullname{font-size:1.18rem;letter-spacing:.012em;margin-bottom:24px;color:#fbca96}
+.tagline{font-size:1.18rem;letter-spacing:.012em;margin-bottom:24px;color:#fbca96}
 h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.04em}
 .controls{display:flex;gap:14px;align-items:center}
 #theme{font-size:1.45rem;line-height:1;width:40px;height:40px;border-radius:50%;border:1px solid #ffffff45}
@@ -140,27 +140,46 @@ html.light body{background:#f7faf9;color:#102938}
 .light .art{filter:invert(1) hue-rotate(175deg) saturate(1.35);opacity:.78}
 .light nav,.light .copy p,.light .split p,.light footer,.light .caption{color:#314c5b}
 .light .stamp,.light .eyebrow,.light h1 span,.light .profiles a,.light #research h3,.light nav a:hover{color:#006e66}
-.light .fullname{color:#914527}
+.light .tagline{color:#914527}
 .light .links a:first-child,.light .lang [aria-pressed=true],.light .edu div:before{background:#07665e;color:white}
 .light header,.light .lang,.light #theme,.light section:not(.hero),.light footer,.light .edu{border-color:#b6ccca}
 @media(min-width:851px) and (max-width:1040px){nav{gap:14px;font-size:.88rem}}
-@media(max-width:720px){h1{font-size:clamp(2.7rem,12vw,5rem)}.fullname{font-size:1rem;margin-bottom:16px}.controls{gap:10px}#theme{height:34px;width:34px}.links{flex-wrap:wrap}.links a{padding:10px 14px}.art{margin-top:0}.split{overflow-wrap:anywhere}}
+@media(max-width:720px){h1{font-size:clamp(2.7rem,12vw,5rem)}.tagline{font-size:1rem;margin-bottom:16px}.controls{gap:10px}#theme{height:34px;width:34px}.links{flex-wrap:wrap}.links a{padding:10px 14px}.art{margin-top:0}.split{overflow-wrap:anywhere}}
 
+
+h1{white-space:pre-line;font-size:clamp(3.6rem,7.2vw,7rem);line-height:.99;letter-spacing:-.055em;margin:21px 0}
+.tagline{font:italic clamp(1.4rem,2.05vw,2.15rem)/1.25 Georgia,serif;letter-spacing:-.02em;margin-bottom:20px}
+.hero{padding:58px 0 68px}
+.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-top:42px}
+.stages .entry{position:relative;margin:0}
+.stages .entry+.entry:before{content:'';position:absolute;left:-6.5%;top:0;bottom:0;border-left:1px solid #81969955}
+.stages svg{display:block;width:152px;height:90px;color:#70efdc;margin-bottom:24px}
+.stages .stamp{font-size:.84rem;line-height:1.5}
+.stages h3{font:normal clamp(1.6rem,2.45vw,2.6rem)/1.2 Georgia,serif;letter-spacing:-.04em;margin:9px 0 14px}
+.stages p{font-size:1.06rem;line-height:1.65;color:#ccd7e6}
+.light .stages p{color:#314c5b}
+.light .stages svg{color:#006e66}
+.stages svg .accent{stroke:#ffbd7f}
+.light .stages svg .accent{stroke:#a45619}
+@media(max-width:960px){.links a{padding:11px 14px}.links{gap:10px}.stages{grid-template-columns:1fr;gap:30px}.stages .entry{padding-left:170px}.stages svg{position:absolute;left:0;top:0}.stages .entry+.entry:before{display:none}}
+@media(max-width:720px){.hero{padding:36px 0 0}h1{font-size:clamp(2.7rem,12.6vw,5.2rem);margin:18px 0}.tagline{font-size:1.37rem}.links a{font-size:.86rem;padding:11px 12px}.stages{margin-top:25px;gap:35px}.stages .entry{padding:0}.stages svg{position:static;width:122px;height:74px;margin-bottom:14px}}
+@media(max-width:380px){.links a{font-size:.81rem;padding:10px 8px}}
 </style>
 </head><body>
-<header id="top"><nav><a href="#about" data-id="Tentang">About</a><a href="#research" data-id="Riset">Research</a><a href="#journey" data-id="Perjalanan">Journey</a><a href="#publications" data-id="Publikasi">Publications</a><a href="#beyond" data-id="Di luar fisika">Beyond physics</a><a href="#profiles" data-id="Kontak">Connect</a></nav><div class="controls"><button id="theme" aria-label="Light mode" aria-pressed="false">☼</button><div class="lang"><button aria-pressed="true" lang="en">EN</button><button aria-pressed="false" lang="id">ID</button></div></div></header>
+<header id="top"><nav><a href="#about" data-id="Tentang">About</a><a href="#research" data-id="Riset">Research</a><a href="#journey" data-id="Linimasa">Timeline</a><a href="#publications" data-id="Publikasi">Publications</a><a href="#beyond" data-id="Di luar fisika">Beyond physics</a><a href="#profiles" data-id="Kontak">Connect</a></nav><div class="controls"><button id="theme" aria-label="Light mode" aria-pressed="false">☼</button><div class="lang"><button aria-pressed="true" lang="en">EN</button><button aria-pressed="false" lang="id">ID</button></div></div></header>
 <main>
 <p id="status" role="status">Loading profile…</p>
 
-<section class="hero"><div class="copy"><div class="eyebrow"></div><h1></h1><div class="fullname"></div>
+<section class="hero"><div class="copy"><div class="eyebrow"></div><h1></h1><div class="tagline"></div>
 <p></p>
-<div class="links"><a href="#research" data-id="Lihat riset">Explore research</a><a href="#journey" data-id="Perjalanan saya">My journey</a></div></div><div class="art"><canvas aria-hidden="true"></canvas></div><div class="caption" data-id="Ilustrasi · Lintasan partikel">Illustration · Particle tracks</div></section>
+<div class="links"><a href="#story" data-id="Perjalanan ilmiah">My scientific journey</a><a href="#research" data-id="Riset saat ini">Current research</a></div></div><div class="art"><canvas aria-hidden="true"></canvas></div><div class="caption" data-id="Ilustrasi · Lintasan partikel">Illustration · Particle tracks</div></section>
 
+<section id="story"><h2 data-id="Perjalanan ilmiah saya">My scientific journey</h2><div class="stages"></div></section>
 <section id="about" class="split"><aside><h2 data-id="Tentang saya">About me</h2><img id="portrait" hidden alt=""></aside><div></div></section>
 
 <section id="research" class="split"><h2 data-id="Minat riset">Research interests</h2><div></div></section>
 
-<section id="journey" class="split"><h2 data-id="Perjalanan akademik">Academic journey</h2><div class="edu"></div></section>
+<section id="journey" class="split"><h2 data-id="Linimasa akademik">Academic timeline</h2><div class="edu"></div></section>
 <section id="publications" class="split"><h2 data-id="Publikasi pilihan">Selected publications</h2><div class=""></div></section>
 
 <section id="conferences" class="split"><h2 data-id="Konferensi">Conferences</h2><div class=""></div></section>
@@ -241,6 +260,12 @@ const fixed = Array.from(document.querySelectorAll('[data-id]'), element => ({
   element, en: element.textContent, id: element.dataset.id
 }));
 
+// Illustrations only, not measurement data.
+const sketches = [
+  '<path opacity=".38" d="M5 69H149 M77 80V5"/><path d="M13 6C34 137 51 25 77 25S120 137 141 6"/><path class="accent" stroke-dasharray="3 5" d="M38 64H116"/><circle class="accent" cx="38" cy="64" r="4"/>',
+  '<path d="M10 9L48 45L10 81M144 9L106 45L144 81"/><path class="accent" stroke-dasharray="5 5" d="M48 45H106"/><path d="M24 15L30 28L17 24M23 58L35 57L33 69M119 23L132 20L129 32M125 72L120 58L133 62"/><circle cx="48" cy="45" r="2"/><circle cx="106" cy="45" r="2"/>',
+  '<g opacity=".5"><circle cx="76" cy="45" r="41"/><circle cx="76" cy="45" r="34" stroke-dasharray="5 3"/><circle cx="76" cy="45" r="21"/></g><path d="M76 45Q92 30 130 22M76 45Q97 37 119 10M76 45Q58 50 18 78M76 45Q50 50 32 81M76 45Q59 23 26 25M76 45Q106 46 105 78M76 45Q66 31 77 13"/><path class="accent" d="M13 69L76 45L132 11M76 45L113 34"/>'
+];
 function render(profile, language) {
   const translate = value => typeof value === 'string' ? value : value[language] || value.en;
   const add = (parent, tag, value, className = '') => {
@@ -255,15 +280,15 @@ function render(profile, language) {
   for (const button of switches) button.setAttribute('aria-pressed', button.lang === language);
   document.title = profile.name.join(' ') + ' | ' + translate(profile.field);
   theme.setAttribute('aria-label', language === 'en' ? 'Light mode' : 'Mode terang');
-  select('h1').textContent = translate(profile.greeting || profile.name.join(' ')).replace(/[.]$/, '');
-  select('.fullname').textContent = profile.name.join(' ');
+  select('h1').textContent = profile.name.join('\n');
+  select('.tagline').textContent = profile.tagline ? translate(profile.tagline) : '';
   const photo = select('#portrait');
   if (profile.photo) {
     photo.src = profile.photo;
     photo.alt = profile.name.join(' ');
     photo.hidden = false;
   }
-  add(select('h1'), 'span', '.');
+
   select('footer span').textContent = '© ' + profile.name.join(' ');
   select('.eyebrow').textContent = translate(profile.field);
   select('.copy p').textContent = translate(profile.intro);
@@ -278,7 +303,7 @@ function render(profile, language) {
       }
     }
     const items = section.id === 'journey' ? timeline(profile) : profile[section.id] || [];
-    for (const item of items) {
+    for (const [index,item] of items.entries()) {
       if (item.url && section.id === 'profiles') {
         const url = new URL(item.url);
         if (url.protocol !== 'https:') continue;
@@ -288,6 +313,9 @@ function render(profile, language) {
         link.rel = 'noopener noreferrer';
       } else if (item.title) {
         const row = add(container, 'div', null, 'entry');
+        if (section.id === 'story' && sketches[index]) {
+          row.innerHTML = '<svg viewBox="0 0 154 90" aria-hidden="true" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="1.6">' + sketches[index] + '</svg>';
+        }
         if (item.date) add(row, 'span', item.date, 'stamp');
         add(row, 'h3', item.title);
         add(row, 'p', item.description);
