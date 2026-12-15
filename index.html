@@ -224,6 +224,17 @@ nav{gap:clamp(16px,2vw,32px)}
 .light #highlights p{color:#314c5b}
 .light #highlights a{color:#006e66}
 @media(max-width:720px){#highlights{grid-template-columns:1fr;gap:32px;padding:38px 0}#highlights p{font-size:1.04rem;margin-bottom:12px}}
+#tracks{position:absolute;inset:0;mix-blend-mode:screen}
+.motion{position:absolute;right:0;bottom:14px;display:flex;align-items:center;gap:10px;border-radius:25px;padding:3px 4px 3px 14px;background:#06111fdd;border:1px solid #829eb548}
+.motion .caption{position:static;color:#c4d4de;letter-spacing:0}
+#playback{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:#70efdc;background:#70efdc18}
+#playback:hover{background:#70efdc35}
+#playback svg{width:17px;height:17px;fill:currentColor}
+#playback[data-playing=true] .play,#playback[data-playing=false] .pause{display:none}
+.light .motion{background:#f7faf9ea}
+.light .motion .caption{color:#314c5b}
+.light #playback{color:#006e66;background:#006e6615}
+@media(max-width:720px){.motion{position:relative;width:max-content;bottom:auto;margin:-9px auto 17px}}
 </style>
 </head><body>
 <header id="top"><nav><a href="#top" data-id="Beranda">Home</a><a href="#profile" data-id="Profil">Profile</a><a href="#research" data-id="Riset">Research</a><a href="#publications" data-id="Publikasi">Publications</a><a href="#conferences" data-id="Konferensi">Conferences</a><a href="#beyond" data-id="Di luar fisika">Beyond physics</a><a href="#profiles" data-id="Kontak">Connect</a></nav><div class="controls"><button id="theme" aria-label="Light mode" aria-pressed="false">☼</button><div class="lang"><button aria-pressed="true" lang="en">EN</button><button aria-pressed="false" lang="id">ID</button></div></div></header>
@@ -232,7 +243,7 @@ nav{gap:clamp(16px,2vw,32px)}
 
 <section class="hero"><div class="copy"><h1></h1><div class="affiliation"></div><blockquote class="question"></blockquote>
 <p></p>
-<div class="links"><a href="#profile" data-id="Tentang saya">About me</a><a href="#research" data-id="Riset saat ini">Current research</a></div></div><div class="art"><canvas aria-hidden="true"></canvas></div><div class="caption" data-id="Ilustrasi · Lintasan partikel">Illustration · Particle tracks</div></section>
+<div class="links"><a href="#profile" data-id="Tentang saya">About me</a><a href="#research" data-id="Riset saat ini">Current research</a></div></div><div class="art"><canvas aria-hidden="true"></canvas><canvas id="tracks" aria-hidden="true"></canvas></div><div class="motion"><div class="caption" data-id="Ilustrasi · Lintasan partikel">Illustration · Particle tracks</div><button type="button" id="playback" aria-label="Pause animation" data-playing="true"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="pause" d="M4 3h4v14H4zM12 3h4v14h-4z"/><path class="play" d="M5 2l13 8-13 8z"/></svg></button></div></section>
 
 
 <section id="research" class="split" data-page hidden><h2 data-id="Minat riset">Research interests</h2><div></div></section>
@@ -273,6 +284,11 @@ nav{gap:clamp(16px,2vw,32px)}
 
 <script>
 const canvas=document.querySelector('canvas'),c=canvas.getContext('2d');
+const layer=document.getElementById('tracks'),pen=layer.getContext('2d');
+const playback=document.getElementById('playback');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let playing=!reduced.matches,visible=false,clock=playing?0:4100,frame=0,previous=null;
+let paths=[],bars=[];
 function draw(){
 if (!canvas.clientWidth || !canvas.clientHeight) return;
 const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio,2);
@@ -299,20 +315,115 @@ for(let [r,n,b] of [[58,24,6],[86,36,10],[119,64,5],[148,60,19],[183,96,12],[210
  if(b>15)c.rotate(-6*a/7)
  }c.restore()
 }
+layer.width=canvas.width;layer.height=canvas.height;
+pen.setTransform(c.getTransform());
+pen.globalCompositeOperation='lighter';
+pen.lineCap='round';
+paths=[];bars=[];
 for(let i=0;i<245;i++){
- c.save();let jet=i<128,angle=jet?-.68+(rnd()-.5)*.38+(i%2)*Math.PI:rnd()*tau;c.rotate(angle);
- let length=jet?140+rnd()*430:50+rnd()*350, bend=(rnd()-.5)*(jet?.65:4.6), col=rnd()<.26?'255,137,55':rnd()<.7?'40,224,222':'119,181,255';
- let alpha=.16+rnd()*.64;c.beginPath();c.moveTo(0,0);
- for(let j=1;j<=80;j++){
- let t=j/80,x=length*Math.sin(bend*t)/bend,y=length*(1-Math.cos(bend*t))/bend;c.lineTo(x,y);
- if(rnd()<.045){c.fillStyle='rgba('+col+',.85)';c.fillRect(x,y,2.2,2.2)}
+ const jet=i<128, angle=jet?-.68+(rnd()-.5)*.38+(i%2)*Math.PI:rnd()*tau;
+ const length=jet?140+rnd()*430:50+rnd()*350;
+ const bend=(rnd()-.5)*(jet?.65:4.6);
+ const rgb=rnd()<.26?'255,137,55':rnd()<.7?'40,224,222':'119,181,255';
+ const path=new Path2D(),hits=[];
+ path.moveTo(0,0);
+ let prev=0;
+ for(let j=1;j<=64;j++){
+   const a=bend*j/64, radius=2*length*Math.sin(a/2)/bend;
+   const x=radius*Math.cos(angle+a/2),y=radius*Math.sin(angle+a/2);
+   path.lineTo(x,y);
+   for(const ring of [58,86,119,148,183,210,253,272,320,339,392,427]){
+     if(prev<ring && radius>=ring && rnd()<.36)hits.push({x,y,distance:length*j/64});
+   }
+   prev=radius;
  }
- c.strokeStyle='rgba('+col+','+alpha+')';c.lineWidth=.32+rnd()*.95;c.stroke();c.restore()
+ paths.push({path,length,bend,angle,hits,color:'rgb('+rgb+')',alpha:.2+rnd()*.66,width:.4+rnd()*.95});
+ if(jet && length>=210){
+   const ring=length>435?427:length>350?339:length>280?272:210;
+   const half=Math.asin(ring*bend/(2*length));
+   const distance=2*length*half/bend;
+   if(distance<=length)bars.push({angle:angle+half,ring,distance,color:rnd()<.48?'#ff892e':'#20cee7',size:7+rnd()**2*68,width:1+rnd()*4});
+ }
 }
-for(let i=0;i<180;i++){c.save();c.rotate(-.68+(rnd()+rnd()-1)*.48+i%2*Math.PI);let r=210+Math.floor(rnd()*4)*63;let color=rnd()<.48?'#ff892e':'#20cee7';c.globalAlpha=.28+rnd()*.6;line(r,0,r+5+rnd()**3*95,0,color,1+rnd()*4);c.restore()}
-halo(70,'#53ddffb0');halo(20,'#ffffff')
+paint();
+syncMotion();
 }
+
+// An illustrative event in slow motion. Distance is measured along each curved track.
+function paint(){
+ if(!paths.length)return;
+ pen.save();pen.resetTransform();pen.clearRect(0,0,layer.width,layer.height);pen.restore();
+ const clamp=x=>Math.max(0,Math.min(1,x));
+ const ease=x=>{x=clamp(x);return x*x*(3-2*x)};
+ const distance=clock*.18, fade=1-ease((clock-6200)/1600);
+ const glow=(r,color)=>{
+   const g=pen.createRadialGradient(0,0,0,0,0,r);
+   g.addColorStop(0,color);g.addColorStop(1,'transparent');
+   pen.fillStyle=g;pen.fillRect(-r,-r,2*r,2*r);
+ };
+ pen.globalAlpha=.64+.36*Math.exp(-clock/520);
+ glow(72,'#42cce4ab');glow(19,'#fff');
+ for(const t of paths){
+   const travel=Math.min(t.length,distance);
+   pen.strokeStyle=t.color;pen.lineWidth=t.width;
+   // A faint, stable outline keeps the event visible between cycles.
+   pen.globalAlpha=t.alpha*(.18+.82*fade);
+   if(travel<t.length){
+     pen.globalAlpha=t.alpha*.18;pen.stroke(t.path);
+     pen.globalAlpha=t.alpha*.82*fade;
+     pen.setLineDash([travel,1000]);pen.stroke(t.path);pen.setLineDash([]);
+     const a=t.bend*travel/t.length;
+     const radius=2*t.length*Math.sin(a/2)/t.bend;
+     const x=radius*Math.cos(t.angle+a/2),y=radius*Math.sin(t.angle+a/2);
+     pen.fillStyle=t.color;pen.globalAlpha=.85*clamp((t.length-travel)/22);
+     pen.beginPath();pen.arc(x,y,t.width+1,0,Math.PI*2);pen.fill();
+   }else pen.stroke(t.path);
+   pen.fillStyle=t.color;
+   for(const hit of t.hits){
+     if(distance<hit.distance)continue;
+     pen.globalAlpha=fade*(.52+.46*Math.exp(-(distance-hit.distance)/28));
+     pen.fillRect(hit.x-1,hit.y-1,2.3,2.3);
+   }
+ }
+ for(const b of bars){
+   const delta=distance-b.distance;
+   if(delta<0)continue;
+   const cs=Math.cos(b.angle),sn=Math.sin(b.angle),end=b.ring+b.size*ease(delta/38);
+   pen.globalAlpha=fade*(.56+.42*Math.exp(-delta/60));
+   pen.strokeStyle=b.color;pen.lineWidth=b.width;
+   pen.beginPath();pen.moveTo(b.ring*cs,b.ring*sn);pen.lineTo(end*cs,end*sn);pen.stroke();
+ }
+}
+function tick(now){
+ if(previous===null)previous=now;
+ const elapsed=now-previous;
+ if(elapsed>=32){
+   const before=clock;
+   clock=(clock+Math.min(100,elapsed))%7800;
+   previous=now;
+   if(before<4100 || clock>=6200 || clock<before)paint();
+ }
+ frame=requestAnimationFrame(tick);
+}
+function syncMotion(){
+ cancelAnimationFrame(frame);previous=null;
+ const indonesian=document.documentElement.lang==='id';
+ playback.dataset.playing=String(playing);
+ playback.title=playing?(indonesian?'Jeda animasi':'Pause animation'):(indonesian?'Putar animasi':'Play animation');
+ playback.setAttribute('aria-label',playback.title);
+ if(playing && visible && !document.hidden && paths.length)frame=requestAnimationFrame(tick);
+}
+playback.onclick=()=>{
+ if(!playing && reduced.matches && clock===4100){clock=0;paint()}
+ playing=!playing;syncMotion();
+};
+reduced.addEventListener('change',()=>{
+ playing=!reduced.matches;clock=playing?0:4100;paint();syncMotion();
+});
+document.addEventListener('visibilitychange',syncMotion);
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;syncMotion()}).observe(canvas);
 new ResizeObserver(draw).observe(canvas);
+syncMotion();
 
 const select = selector => document.querySelector(selector);
 const switches = document.querySelectorAll('.lang button');
@@ -377,6 +488,7 @@ function render(profile, language) {
     return child;
   };
   document.documentElement.lang = language;
+  syncMotion();
   for (const item of fixed) item.element.textContent = translate(item);
   for (const button of switches) button.setAttribute('aria-pressed', button.lang === language);
   document.title = profile.name.join(' ') + ' | ' + translate(profile.field);
