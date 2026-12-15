@@ -12,8 +12,8 @@
     "id": "Dari persamaan ke pengamatan"
   },
   "intro": {
-    "en": "I began by asking what the Higgs boson might be made of. Today, as a PhD student at Korea University, I study how quarks form particles in collisions recorded by CMS at CERN.",
-    "id": "Dulu saya bertanya apa yang mungkin menyusun boson Higgs. Kini, sebagai mahasiswa doktoral di Korea University, saya meneliti bagaimana quark membentuk partikel dalam tumbukan yang direkam CMS di CERN."
+    "en": "In high school, I asked my teacher, “How do we know quarks exist if we can’t see them directly?” For my PhD at Korea University, I now use CMS data from CERN to study how quarks form particles.",
+    "id": "Saat SMA, saya bertanya kepada guru saya, “Bagaimana kita tahu quark itu ada kalau kita tidak bisa melihatnya langsung?” Kini, dalam riset doktoral di Korea University, saya menggunakan data CMS di CERN untuk mempelajari bagaimana quark membentuk partikel."
   },
   "photo": "",
   "story": [
@@ -62,12 +62,12 @@
   ],
   "about": [
     {
-      "en": "I’m an Indonesian physicist based in Seoul. The turning point for me came during my master’s at Institut Teknologi Bandung, when I started asking how an experiment could distinguish one theory from another.",
-      "id": "Saya fisikawan asal Indonesia yang kini tinggal di Seoul. Saat menempuh studi magister di Institut Teknologi Bandung, saya mulai bertanya bagaimana sebuah eksperimen bisa membedakan satu teori dari teori lainnya."
+      "en": "I’m an Indonesian physicist based in Seoul. I once thought that with a powerful enough microscope, I could see anything. The question of how we study what we can’t see has followed me from theory through phenomenology to experiment.",
+      "id": "Saya fisikawan asal Indonesia yang tinggal di Seoul. Dulu saya mengira apa pun bisa terlihat dengan mikroskop yang cukup kuat. Rasa ingin tahu tentang cara mempelajari sesuatu yang tak terlihat itulah yang membawa saya dari teori ke fenomenologi, lalu ke eksperimen."
     },
     {
-      "en": "That question still guides me, even though I’ve moved from Higgs physics to the strong interaction. When I compare a simulation with data, I want to know which features of the collision the model captures and where it falls short.",
-      "id": "Pertanyaan itu masih menjadi pegangan saya, meski fokus riset saya beralih dari fisika Higgs ke interaksi kuat. Saat membandingkan simulasi dengan data, saya ingin memahami aspek tumbukan mana yang berhasil dijelaskan model dan di mana batas kemampuannya."
+      "en": "In my research, I look at the particles that travel alongside a J/ψ after a proton collision. Their momenta give us clues about how a charm quark and its antiquark came together to form the J/ψ.",
+      "id": "Dalam riset ini, saya mengamati partikel yang bergerak bersama J/ψ setelah tumbukan proton. Momentum partikel-partikel itu memberi petunjuk tentang bagaimana quark charm dan antikuarknya bergabung membentuk J/ψ."
     }
   ],
   "research": [
