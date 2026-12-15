@@ -1,1 +1,217 @@
-
+{
+  "name": [
+    "Bayu Adi",
+    "Nugraha Putra"
+  ],
+  "field": {
+    "en": "Experimental particle physics",
+    "id": "Fisika partikel eksperimental"
+  },
+  "intro": {
+    "en": "I’m a PhD student at Korea University studying how charmonia form inside jets with the CMS experiment at CERN.",
+    "id": "Saya mahasiswa doktoral di Korea University. Saya meneliti pembentukan charmonia di dalam jet melalui eksperimen CMS di CERN."
+  },
+  "about": [
+    {
+      "en": "What can the particles surrounding a J/ψ tell us about how it formed? That question guides my doctoral research in the Department of Physics at Korea University in Seoul.",
+      "id": "Apa yang bisa kita pelajari dari partikel di sekitar J/ψ tentang proses pembentukannya? Pertanyaan ini menjadi fokus riset doktoral saya di Departemen Fisika, Korea University, Seoul."
+    },
+    {
+      "en": "At Institut Teknologi Bandung, I studied theoretical models in which the Higgs boson is a composite particle. Today I work with collision data from CMS at CERN, using the particles in a jet to study how quarks form bound states.",
+      "id": "Di Institut Teknologi Bandung, saya mempelajari model teori yang menggambarkan boson Higgs sebagai partikel komposit. Kini saya menggunakan data tumbukan CMS di CERN untuk mempelajari bagaimana quark membentuk keadaan terikat melalui pengamatan partikel di dalam jet."
+    }
+  ],
+  "research": [
+    {
+      "en": "I study how the strong force binds quarks into particles after protons collide. One clue comes from jets, narrow sprays of particles that travel in roughly the same direction.",
+      "id": "Saya mempelajari bagaimana gaya kuat mengikat quark menjadi partikel setelah dua proton bertumbukan. Salah satu petunjuknya berasal dari jet, yaitu sekumpulan partikel yang bergerak ke arah yang hampir sama."
+    },
+    {
+      "en": "In data from the CMS experiment at CERN, I look for jets containing charmonium, a particle made of a charm quark and its antiquark. I measure how much of the jet’s momentum the charmonium carries and compare the results with simulations to test ideas about how it forms.",
+      "id": "Dalam data eksperimen CMS di CERN, saya mencari jet yang mengandung charmonium, yaitu partikel yang tersusun dari quark charm dan antikuarknya. Saya mengukur seberapa besar bagian momentum jet yang dibawa oleh charmonium, lalu membandingkannya dengan simulasi untuk menguji teori tentang proses pembentukannya."
+    }
+  ],
+  "experience": [
+    {
+      "date": {
+        "en": "Mar 2023 – present",
+        "id": "Mar 2023 – sekarang"
+      },
+      "title": {
+        "en": "CERN · Geneva",
+        "id": "CERN · Jenewa"
+      },
+      "description": {
+        "en": "As a student researcher with CMS, I study charmonia in jets and evaluate how efficiently the detector reconstructs muons.",
+        "id": "Sebagai peneliti mahasiswa di CMS, saya meneliti charmonia dalam jet dan mengevaluasi efisiensi detektor dalam merekonstruksi muon."
+      }
+    },
+    {
+      "date": {
+        "en": "Mar 2023 – present",
+        "id": "Mar 2023 – sekarang"
+      },
+      "title": "Korea University · Seoul",
+      "description": {
+        "en": "I work as a research assistant in physics. From March 2023 to February 2025, I also served as a teaching assistant.",
+        "id": "Saya bekerja sebagai asisten peneliti fisika. Dari Maret 2023 hingga Februari 2025, saya juga menjadi asisten pengajar."
+      }
+    },
+    {
+      "date": {
+        "en": "Mar 2022 – present",
+        "id": "Mar 2022 – sekarang"
+      },
+      "title": "BRIN · Serpong",
+      "description": {
+        "en": "Junior researcher at the Research Center for Quantum Physics.",
+        "id": "Peneliti junior di Pusat Riset Fisika Kuantum."
+      }
+    },
+    {
+      "date": "Jan 2021 – Mar 2022",
+      "title": "BATAN · Bandung",
+      "description": {
+        "en": "Staff member in nuclear science and applied technology.",
+        "id": "Staf di bidang sains dan teknologi nuklir terapan."
+      }
+    },
+    {
+      "date": {
+        "en": "Aug 2013 – May 2018",
+        "id": "Agu 2013 – Mei 2018"
+      },
+      "title": "Institut Teknologi Bandung",
+      "description": {
+        "en": "I worked as a teaching assistant and also supported laboratory classes from January 2014 to May 2015.",
+        "id": "Saya menjadi asisten pengajar dan juga mendampingi praktikum dari Januari 2014 hingga Mei 2015."
+      }
+    },
+    {
+      "date": "Sep – Nov 2014",
+      "title": "KAIST · Daejeon",
+      "description": {
+        "en": "During my internship at the Center for Axion and Precision Physics Research, I studied axions as candidates for dark matter.",
+        "id": "Saat magang di Center for Axion and Precision Physics Research, saya mempelajari aksion sebagai kandidat materi gelap."
+      }
+    }
+  ],
+  "education": [
+    {
+      "date": {
+        "en": "2023 – present",
+        "id": "2023 – sekarang"
+      },
+      "title": {
+        "en": "PhD in Physics · Korea University",
+        "id": "Doktor Fisika · Korea University"
+      },
+      "description": {
+        "en": "Under the supervision of Prof. Byungsik Hong, I study how much of a jet’s momentum is carried by charmonia.",
+        "id": "Di bawah bimbingan Prof. Byungsik Hong, saya meneliti seberapa besar bagian momentum jet yang dibawa oleh charmonia."
+      }
+    },
+    {
+      "date": "2015 – 2017",
+      "title": {
+        "en": "MSc in Physics · Institut Teknologi Bandung",
+        "id": "Magister Fisika · Institut Teknologi Bandung"
+      },
+      "description": {
+        "en": "For my master’s thesis, I studied the low-energy predictions of the minimal composite Higgs model with Jusak Sali Kosasih, PhD.",
+        "id": "Dalam tesis saya, saya mengkaji prediksi model Higgs komposit minimal pada energi rendah di bawah bimbingan Jusak Sali Kosasih, Ph.D."
+      }
+    },
+    {
+      "date": "2011 – 2015",
+      "title": {
+        "en": "BSc in Physics · Institut Teknologi Bandung",
+        "id": "Sarjana Fisika · Institut Teknologi Bandung"
+      },
+      "description": {
+        "en": "My undergraduate thesis explored whether the minimal composite Higgs model could explain the hierarchy problem. My advisor was Jusak Sali Kosasih, PhD.",
+        "id": "Skripsi saya membahas kemungkinan model Higgs komposit minimal sebagai solusi masalah hierarki, dengan bimbingan Jusak Sali Kosasih, Ph.D."
+      }
+    }
+  ],
+  "publications": [
+    {
+      "date": "2024",
+      "title": "Iodine Gas Detection System Using Color Sensor",
+      "description": "Journal of Physics: Conference Series, vol. 2705"
+    },
+    {
+      "date": "2019",
+      "title": "Phenomenology of Minimal Composite Double Higgs Model",
+      "description": "Journal of Physics: Conference Series, vol. 1204"
+    }
+  ],
+  "conferences": [
+    {
+      "date": {
+        "en": "May 2025",
+        "id": "Mei 2025"
+      },
+      "title": "29th International Nuclear Physics Conference",
+      "description": {
+        "en": "Daejeon, South Korea",
+        "id": "Daejeon, Korea Selatan"
+      }
+    },
+    {
+      "date": {
+        "en": "Oct 2023",
+        "id": "Okt 2023"
+      },
+      "title": "Korean Physical Society Fall Meeting",
+      "description": {
+        "en": "Changwon, South Korea",
+        "id": "Changwon, Korea Selatan"
+      }
+    },
+    {
+      "date": {
+        "en": "Aug 2017",
+        "id": "Agu 2017"
+      },
+      "title": "7th Asian Physics Symposium",
+      "description": "Bandung, Indonesia"
+    },
+    {
+      "date": "Jan 2017",
+      "title": "Conference on 90 Years of Quantum Mechanics",
+      "description": {
+        "en": "Nanyang Technological University, Singapore",
+        "id": "Nanyang Technological University, Singapura"
+      }
+    }
+  ],
+  "skills": [
+    {
+      "en": "I use C++, Python and ROOT for data analysis and PYTHIA for collision simulations. I also work with Wolfram Mathematica, MATLAB and Gnuplot.",
+      "id": "Saya menggunakan C++, Python, dan ROOT untuk analisis data serta PYTHIA untuk simulasi tumbukan. Saya juga menggunakan Wolfram Mathematica, MATLAB, dan Gnuplot."
+    },
+    {
+      "en": "I work in English and Indonesian.",
+      "id": "Saya menggunakan bahasa Inggris dan bahasa Indonesia dalam pekerjaan saya."
+    }
+  ],
+  "profiles": [
+    {
+      "label": "Scopus",
+      "url": "https://www.scopus.com/authid/detail.uri?authorId=60521159800&origin=recordPage#"
+    },
+    {
+      "label": "INSPIRE-HEP",
+      "url": "https://inspirehep.net/authors/2072753"
+    },
+    {
+      "label": "ORCID",
+      "url": "https://orcid.org/0000-0001-9863-2839"
+    },
+    {
+      "label": "Google Scholar",
+      "url": "https://scholar.google.com/citations?user=J4DhvIsAAAAJ&hl=en"
+    }
+  ]
+}
