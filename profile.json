@@ -3,32 +3,59 @@
     "Bayu Adi",
     "Nugraha Putra"
   ],
+  "greeting": {
+    "en": "Hi, I’m Bayu.",
+    "id": "Halo, saya Bayu."
+  },
   "field": {
     "en": "Experimental particle physics",
     "id": "Fisika partikel eksperimental"
   },
   "intro": {
-    "en": "I’m a PhD student at Korea University studying how charmonia form inside jets with the CMS experiment at CERN.",
-    "id": "Saya mahasiswa doktoral di Korea University. Saya meneliti pembentukan charmonia di dalam jet melalui eksperimen CMS di CERN."
+    "en": "I’m an Indonesian physicist and a PhD student at Korea University in Seoul. I use data from the CMS experiment at CERN to study how quarks come together to form particles.",
+    "id": "Saya fisikawan asal Indonesia dan mahasiswa doktoral di Korea University, Seoul. Dengan data eksperimen CMS di CERN, saya meneliti bagaimana quark bergabung membentuk partikel."
   },
+  "photo": "",
   "about": [
     {
-      "en": "What can the particles surrounding a J/ψ tell us about how it formed? That question guides my doctoral research in the Department of Physics at Korea University in Seoul.",
-      "id": "Apa yang bisa kita pelajari dari partikel di sekitar J/ψ tentang proses pembentukannya? Pertanyaan ini menjadi fokus riset doktoral saya di Departemen Fisika, Korea University, Seoul."
+      "en": "My first research question at Institut Teknologi Bandung was whether the Higgs boson might itself be made of smaller particles. I explored that idea through theoretical models, first as an undergraduate and then during my master’s degree.",
+      "id": "Saat mulai meneliti di Institut Teknologi Bandung, saya bertanya apakah boson Higgs tersusun dari partikel yang lebih kecil. Saya mendalami pertanyaan itu lewat model teori sejak mengerjakan skripsi hingga menyelesaikan tesis."
     },
     {
-      "en": "At Institut Teknologi Bandung, I studied theoretical models in which the Higgs boson is a composite particle. Today I work with collision data from CMS at CERN, using the particles in a jet to study how quarks form bound states.",
-      "id": "Di Institut Teknologi Bandung, saya mempelajari model teori yang menggambarkan boson Higgs sebagai partikel komposit. Kini saya menggunakan data tumbukan CMS di CERN untuk mempelajari bagaimana quark membentuk keadaan terikat melalui pengamatan partikel di dalam jet."
+      "en": "During an internship at KAIST, I explored how axions might account for dark matter. My path then took me to BATAN and BRIN in Indonesia, and eventually to Seoul. For my PhD, I turned to experimental physics. Now I ask what the particles we see together after a collision can tell us about how they formed.",
+      "id": "Saat magang di KAIST, saya mempelajari aksion sebagai kandidat materi gelap. Perjalanan saya berlanjut ke BATAN dan BRIN di Indonesia, lalu ke Seoul. Saat memulai studi doktoral, saya beralih ke fisika eksperimen. Kini saya meneliti apa yang bisa kita pelajari tentang pembentukan partikel dari partikel lain yang muncul bersamanya setelah tumbukan."
     }
   ],
   "research": [
     {
-      "en": "I study how the strong force binds quarks into particles after protons collide. One clue comes from jets, narrow sprays of particles that travel in roughly the same direction.",
-      "id": "Saya mempelajari bagaimana gaya kuat mengikat quark menjadi partikel setelah dua proton bertumbukan. Salah satu petunjuknya berasal dari jet, yaitu sekumpulan partikel yang bergerak ke arah yang hampir sama."
+      "title": {
+        "en": "Quantum chromodynamics",
+        "id": "Kromodinamika kuantum"
+      },
+      "description": {
+        "en": "What holds quarks together? I study how the strong force shapes the particles we observe after high-energy collisions.",
+        "id": "Apa yang mengikat quark? Saya mempelajari peran gaya kuat dalam pembentukan partikel yang kita amati setelah tumbukan berenergi tinggi."
+      }
     },
     {
-      "en": "In data from the CMS experiment at CERN, I look for jets containing charmonium, a particle made of a charm quark and its antiquark. I measure how much of the jet’s momentum the charmonium carries and compare the results with simulations to test ideas about how it forms.",
-      "id": "Dalam data eksperimen CMS di CERN, saya mencari jet yang mengandung charmonium, yaitu partikel yang tersusun dari quark charm dan antikuarknya. Saya mengukur seberapa besar bagian momentum jet yang dibawa oleh charmonium, lalu membandingkannya dengan simulasi untuk menguji teori tentang proses pembentukannya."
+      "title": {
+        "en": "Quarkonium physics",
+        "id": "Fisika kuarkonium"
+      },
+      "description": {
+        "en": "I focus on charmonia, particles made of a charm quark and its antiquark. The J/ψ and ψ(2S) share these ingredients but differ in how the pair is bound.",
+        "id": "Fokus saya adalah charmonia, partikel yang tersusun dari quark charm dan antikuarknya. J/ψ dan ψ(2S) memiliki penyusun yang sama dengan keadaan ikat yang berbeda."
+      }
+    },
+    {
+      "title": {
+        "en": "Jet physics",
+        "id": "Fisika jet"
+      },
+      "description": {
+        "en": "A jet is a narrow spray of particles. When a jet contains a J/ψ, how much of the jet’s momentum does it carry? I compare CMS measurements with simulations to test how well they describe the particles around it.",
+        "id": "Jet adalah sekumpulan partikel yang bergerak ke arah yang hampir sama. Jika sebuah jet mengandung J/ψ, berapa bagian momentum jet yang dibawa oleh J/ψ? Saya membandingkan pengukuran CMS dengan simulasi untuk menguji seberapa baik simulasi itu menggambarkan partikel di sekitarnya."
+      }
     }
   ],
   "experience": [
@@ -190,12 +217,23 @@
     {
       "en": "I use C++, Python and ROOT for data analysis and PYTHIA for collision simulations. I also work with Wolfram Mathematica, MATLAB and Gnuplot.",
       "id": "Saya menggunakan C++, Python, dan ROOT untuk analisis data serta PYTHIA untuk simulasi tumbukan. Saya juga menggunakan Wolfram Mathematica, MATLAB, dan Gnuplot."
-    },
-    {
-      "en": "I work in English and Indonesian.",
-      "id": "Saya menggunakan bahasa Inggris dan bahasa Indonesia dalam pekerjaan saya."
     }
   ],
+  "beyond": [
+    {
+      "en": "Bandung was where I first found myself on both sides of a classroom, studying physics and helping other students in the lab. Years later, I returned to teaching as a graduate student in Seoul.",
+      "id": "Di Bandung, saya pertama kali merasakan dua peran di kampus, belajar fisika sebagai mahasiswa sekaligus mendampingi mahasiswa lain saat praktikum. Beberapa tahun kemudian, saya kembali menjadi asisten pengajar di Seoul."
+    },
+    {
+      "en": "This page is in English and Indonesian so that my colleagues abroad and students back home can follow the same story.",
+      "id": "Saya menulis halaman ini dalam bahasa Inggris dan Indonesia agar rekan-rekan di luar negeri dan mahasiswa di tanah air bisa mengikuti cerita yang sama."
+    }
+  ],
+  "contact": {
+    "en": "Have a question about quarkonium, a collaboration in mind, or a question about studying physics abroad? I’d be happy to hear from you.",
+    "id": "Ingin berdiskusi tentang kuarkonium, menjajaki kolaborasi, atau bertanya tentang kuliah fisika di luar negeri? Silakan kirim email kepada saya."
+  },
+  "email": "bayu.adi.nugraha@brin.go.id",
   "profiles": [
     {
       "label": "Scopus",
@@ -212,6 +250,10 @@
     {
       "label": "Google Scholar",
       "url": "https://scholar.google.com/citations?user=J4DhvIsAAAAJ&hl=en"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/bayuadinp"
     }
   ]
 }
