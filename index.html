@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bayu Adi Nugraha Putra | Particle Physics</title>
+<style>
+html{overflow-x:clip}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:22px}
+body{margin:0;background:#06111f;color:#f4f8ff;font:1rem/1.6 Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+header,main,footer{width:min(87%,1300px);margin:auto}
+header,nav,.lang,.links,footer{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+header{height:88px;border-bottom:1px solid #ffffff22;position:relative;z-index:2}
+nav{gap:38px;font-size:.94rem;color:#d1dce8}
+nav a:hover,footer a:hover{color:#65eddf}
+.lang{font:14px monospace;border:1px solid #ffffff38;border-radius:30px;padding:3px}
+.lang button{padding:6px 11px;border-radius:20px}
+.lang [aria-pressed=true]{background:#193647;color:#76f5e5}
+
+.hero{min-height:clamp(585px,48vw,760px);display:flex;align-items:center;position:relative;padding:65px 0 80px}
+.copy{position:relative;width:56%;pointer-events:none}
+.copy a{pointer-events:auto}
+.art{position:absolute;inset:-88px calc((100% - 100vw)/2) 0 0;overflow:hidden;z-index:-1;mask-image:linear-gradient(90deg,transparent 22%,black 57%)}
+canvas{width:100%;height:100%;display:block}
+.caption{position:absolute;right:0;bottom:24px;color:#a2b6cb;font:12px monospace;letter-spacing:.04em}
+.eyebrow{font:500 .84rem/1.5 monospace;letter-spacing:.13em;text-transform:uppercase;color:#6ee8da;display:flex;align-items:center;gap:13px}
+.eyebrow:before{content:"";width:32px;height:1px;background:currentColor}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(4rem,7vw,6.85rem);line-height:1.01;letter-spacing:-.068em;margin:23px 0 27px}
+h1 span{color:#6be9da}
+.copy p{color:#c0cedf;font-size:clamp(1.1rem,1.4vw,1.32rem);max-width:25em;line-height:1.55}
+.links{gap:15px;margin-top:34px}
+.links a{padding:13px 24px;border-radius:8px;border:1px solid #536171;font-weight:600;font-size:.95rem}
+.links a:first-child{background:#70efdc;color:#05202b;border-color:transparent}
+.links a:hover{box-shadow:0 0 0 2px #75ead9}
+
+section:not(.hero),footer{border-top:1px solid #ffffff26;padding:68px 0}
+.split{display:grid;grid-template-columns:36% 1fr;gap:4%}
+h2{font-size:clamp(2rem,3.4vw,3.5rem);letter-spacing:-.05em;line-height:1.1}
+.split p{font-size:1.18rem;color:#ccd7e6;max-width:62ch}
+.split p+p{margin-top:18px}
+details{border-bottom:1px solid #ffffff26;padding:22px 0}
+details:first-child{padding-top:0}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font-size:1.4rem;line-height:1.4;letter-spacing:-.02em}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:#70efdc}
+details[open] summary:after{content:'−'}
+details p{margin-top:15px}
+.split details p{font-size:1.06rem}
+.edu{border-left:1px solid #365161;padding-left:25px}
+.edu div{position:relative;margin-bottom:30px}
+.edu div:last-child{margin:0}
+.edu div:before{content:'';position:absolute;left:-30px;top:10px;width:9px;height:9px;background:#70efdc;border-radius:50%}
+h3{font-size:1.25rem}
+.edu p,footer{color:#aabbcc;font-size:1rem}
+.profiles{display:flex;align-items:center;flex-wrap:wrap;gap:25px}
+.profiles a{color:#70efdc;border-bottom:1px solid;padding-bottom:3px}
+footer{padding:26px 0;font-size:.875rem}
+
+@media(max-width:900px){nav{gap:18px}
+.copy{width:66%}
+.copy p{max-width:21em}
+.art{opacity:.8}
+.split{grid-template-columns:30% 1fr}
+}
+
+@media(max-width:720px){header,main,footer{width:89%}
+header{height:76px;gap:12px}
+nav{flex:1;justify-content:space-between;gap:6px;font-size:.85rem}
+.hero{display:block;padding:42px 0 0}
+.copy{width:100%}
+h1{font-size:clamp(2.65rem,12vw,5rem);margin:18px 0}
+.copy p{font-size:1.04rem;max-width:none}
+.links{margin:24px 0 0;gap:10px}
+.links a{padding:11px 16px;font-size:.9rem}
+.art{position:relative;inset:auto;width:100vw;margin:-20px 0 0 -5.5vw;height:93vw;mask-image:linear-gradient(transparent,black 17%,black 84%,transparent);opacity:1}
+.caption{bottom:10px;font-size:12px}
+.split{display:block}
+section:not(.hero){padding:42px 0}
+h2{margin-bottom:26px}
+.split p, .split details p{font-size:1.04rem}
+summary{font-size:1.15rem}
+footer{gap:15px;font-size:.8rem}
+.eyebrow{font-size:.75rem}
+}
+
+@media(max-width:480px){.lang button{padding:5px 7px}
+nav{font-size:.81rem}
+header{width:94%}
+nav a:last-child{text-align:center}
+}
+@media(max-width:370px){header{height:96px;flex-direction:column-reverse;justify-content:center}
+nav{flex:none;width:94%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
+}
+
+nav{gap:clamp(18px,2.6vw,38px)}
+
+.entry{margin-bottom:30px}
+.entry:last-child{margin-bottom:0}
+
+.split .entry p,.split .edu p{font-size:1.04rem;line-height:1.55;margin-top:5px}
+
+.entry h3,.edu h3{line-height:1.4}
+
+.stamp{display:block;color:#70efdc;font: .9rem/1.5 monospace;margin-bottom:5px}
+
+@media(max-width:1000px){.split{grid-template-columns:34% 1fr}
+h2{font-size:1.9rem}
+}
+
+@media(max-width:850px){header{width:89%;height:auto;flex-direction:column-reverse;gap:12px;padding:15px 0}
+nav{width:100%;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:.9rem;gap:10px 3px}
+.art{top:0}
+}
+
+@media(max-width:720px){.art{top:auto}
+nav{font-size:clamp(.79rem,3.5vw,.95rem)}
+}
+
+
+h1{white-space:pre-line}
+</style>
+</head><body>
+<header id="top"><nav><a href="#about" data-id="Tentang">About</a><a href="#research" data-id="Riset">Research</a><a href="#experience" data-id="Pengalaman">Experience</a><a href="#education" data-id="Pendidikan">Education</a><a href="#publications" data-id="Publikasi">Publications</a><a href="#profiles" data-id="Profil ilmiah">Profiles</a></nav><div class="lang"><button aria-pressed="true" lang="en">EN</button><button aria-pressed="false" lang="id">ID</button></div></header>
+<main>
+<p id="status" role="status">Loading profile…</p>
+
+<section class="hero"><div class="copy"><div class="eyebrow"></div><h1></h1>
+<p></p>
+<div class="links"><a href="#research" data-id="Lihat riset">Explore research</a></div></div><div class="art"><canvas aria-hidden="true"></canvas></div><div class="caption" data-id="Ilustrasi · Lintasan partikel">Illustration · Particle tracks</div></section>
+
+<section id="about" class="split"><h2 data-id="Tentang saya">About me</h2><div></div></section>
+
+<section id="research" class="split"><h2 data-id="Riset">Research</h2><div></div></section>
+
+<section id="experience" class="split"><h2 data-id="Pengalaman">Experience</h2><div class="edu"></div></section>
+
+<section id="education" class="split"><h2 data-id="Pendidikan">Education</h2><div class="edu"></div></section>
+
+<section id="publications" class="split"><h2 data-id="Publikasi pilihan">Selected publications</h2><div class=""></div></section>
+
+<section id="conferences" class="split"><h2 data-id="Konferensi">Conferences</h2><div class=""></div></section>
+
+<section id="skills" class="split"><h2 data-id="Keahlian">Skills</h2><div class=""></div></section>
+
+<section id="profiles" class="split"><h2 data-id="Profil ilmiah">Academic profiles</h2><div class="profiles"></div></section></main>
+<footer><span></span><a href="#top" data-id="Kembali ke atas">Back to top</a></footer>
+
+<script>
+const canvas=document.querySelector('canvas'),c=canvas.getContext('2d');
+function draw(){
+const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio,2);
+canvas.width=w*d;canvas.height=h*d;
+c.scale(d,d);const mobile=matchMedia('(max-width:720px)').matches;
+c.translate(w*(mobile?.51:.755),h*(mobile?.51:.52));
+const k=(mobile?w*.82:Math.min(w*.55,h))/760;c.scale(k,k);
+let seed=712;function rnd(){seed=seed*16807%2147483647;return seed/2147483647}
+const tau=2*Math.PI;
+function halo(r,color){const g=c.createRadialGradient(0,0,0,0,0,r);g.addColorStop(0,color);g.addColorStop(1,'transparent');c.fillStyle=g;c.fillRect(-r,-r,2*r,2*r)}
+halo(510,'#0a4865');c.globalCompositeOperation='lighter';
+function line(x,y,u,v,color,s){c.strokeStyle=color;c.lineWidth=s;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()}
+for(let i=0;i<2300;i++){let x=rnd()*1300-730,y=rnd()*1020-510;c.fillStyle='rgba(145,212,255,'+rnd()*.55+')';c.fillRect(x,y,rnd()*1.7,1.2)}
+for(let [r,n,b] of [[58,24,6],[86,36,10],[119,64,5],[148,60,19],[183,96,12],[210,120,35],[253,120,10],[272,84,37],[320,96,9],[339,64,37],[392,96,15],[427,72,43],[495,72,10]]){
+ c.save();c.rotate(r*.05);
+ for(let j=0;j<n;j++){
+ c.rotate(tau/n);
+ let a=tau/n*.91;
+ c.beginPath();c.arc(0,0,r,0,a);c.arc(0,0,r+b,a,0,true);c.closePath();
+ c.strokeStyle='rgba(76,163,211,'+(.13+rnd()*.34)+')';c.lineWidth=.8;c.stroke();
+ c.fillStyle='rgba(40,126,170,'+rnd()*.12+')';c.fill();
+ if(j%4===0)line(r-6,0,r+b+5,0,'#6aaece66',1.4);
+ if(b>15)for(let z=0;z<6;z++){c.rotate(a/7);line(r+3,0,r+3+rnd()*(b-6),0,'#66c7ee44',.7)} 
+ if(b>15)c.rotate(-6*a/7)
+ }c.restore()
+}
+for(let i=0;i<245;i++){
+ c.save();let jet=i<128,angle=jet?-.68+(rnd()-.5)*.38+(i%2)*Math.PI:rnd()*tau;c.rotate(angle);
+ let length=jet?140+rnd()*430:50+rnd()*350, bend=(rnd()-.5)*(jet?.65:4.6), col=rnd()<.26?'255,137,55':rnd()<.7?'40,224,222':'119,181,255';
+ let alpha=.16+rnd()*.64;c.beginPath();c.moveTo(0,0);
+ for(let j=1;j<=80;j++){
+ let t=j/80,x=length*Math.sin(bend*t)/bend,y=length*(1-Math.cos(bend*t))/bend;c.lineTo(x,y);
+ if(rnd()<.045){c.fillStyle='rgba('+col+',.85)';c.fillRect(x,y,2.2,2.2)}
+ }
+ c.strokeStyle='rgba('+col+','+alpha+')';c.lineWidth=.32+rnd()*.95;c.stroke();c.restore()
+}
+for(let i=0;i<180;i++){c.save();c.rotate(-.68+(rnd()+rnd()-1)*.48+i%2*Math.PI);let r=210+Math.floor(rnd()*4)*63;let color=rnd()<.48?'#ff892e':'#20cee7';c.globalAlpha=.28+rnd()*.6;line(r,0,r+5+rnd()**3*95,0,color,1+rnd()*4);c.restore()}
+halo(70,'#53ddffb0');halo(20,'#ffffff')
+}
+new ResizeObserver(draw).observe(canvas);
+
+const select = selector => document.querySelector(selector);
+const switches = document.querySelectorAll('.lang button');
+const fixed = Array.from(document.querySelectorAll('[data-id]'), element => ({
+  element, en: element.textContent, id: element.dataset.id
+}));
+
+function render(profile, language) {
+  const translate = value => typeof value === 'string' ? value : value[language] || value.en;
+  const add = (parent, tag, value, className = '') => {
+    const child = document.createElement(tag);
+    child.className = className;
+    if (value) child.textContent = translate(value);
+    parent.append(child);
+    return child;
+  };
+  document.documentElement.lang = language;
+  for (const item of fixed) item.element.textContent = translate(item);
+  for (const button of switches) button.setAttribute('aria-pressed', button.lang === language);
+  document.title = profile.name.join(' ') + ' | ' + translate(profile.field);
+  select('h1').textContent = profile.name.join('\n');
+  add(select('h1'), 'span', '.');
+  select('footer span').textContent = '© ' + profile.name.join(' ');
+  select('.eyebrow').textContent = translate(profile.field);
+  select('.copy p').textContent = translate(profile.intro);
+  for (const section of document.querySelectorAll('section[id]')) {
+    const container = section.querySelector('div');
+    container.replaceChildren();
+    for (const item of profile[section.id]) {
+      if (item.url && section.id === 'profiles') {
+        const url = new URL(item.url);
+        if (url.protocol !== 'https:') continue;
+        const link = add(container, 'a', item.label);
+        link.href = url.href;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      } else if (item.title) {
+        const row = add(container, 'div', null, 'entry');
+        add(row, 'span', item.date, 'stamp');
+        add(row, 'h3', item.title);
+        add(row, 'p', item.description);
+      } else {
+        add(container, 'p', item);
+      }
+    }
+  }
+}
+
+async function start() {
+  const status = select('#status');
+  try {
+    const response = await fetch('./profile.json', {cache: 'no-cache'});
+    if (!response.ok) throw Error(response.statusText);
+    const profile = await response.json();
+    render(profile, 'en');
+    for (const button of switches) button.onclick = () => render(profile, button.lang);
+    status.remove();
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  } catch (error) {
+    status.textContent = location.protocol === 'file:'
+      ? 'Open this folder with VS Code Live Server to load profile.json.'
+      : 'Unable to load profile.json. Please check the file and reload.';
+    console.error(error);
+  }
+}
+start();
+</script>
+</body>
+</html>
