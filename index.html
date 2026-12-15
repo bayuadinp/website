@@ -174,9 +174,21 @@ h1{font:600 clamp(1.25rem,1.8vw,1.72rem)/1.25 Arial,sans-serif;letter-spacing:-.
 .copy{pointer-events:auto}
 @media(min-width:721px) and (max-width:960px){.copy{width:60%}.art{mask-image:linear-gradient(90deg,transparent 35%,black 70%)}}
 @media(max-width:720px){.question{font-size:clamp(1.96rem,8.6vw,3rem);margin:27px 0 18px}.copy p{font-size:1rem}.affiliation{font-size:.875rem}.hero{padding-top:30px}}
+
+[hidden]{display:none!important}
+nav a{position:relative;padding-block:6px}
+nav a[aria-current]{color:#70efdc}
+.light nav a[aria-current]{color:#006e66}
+nav a[aria-current]::after{content:"";position:absolute;bottom:0;left:0;right:0;margin:auto;width:26px;height:2px;background:currentColor}
+main{min-height:calc(100svh - 166px)}
+section[data-page]{border-top:0;padding-top:clamp(52px,7vw,108px)}
+section[data-page] h2{max-width:10em}
+section:focus,h1:focus{outline:none}
+@media(max-width:850px){nav{gap:5px 3px}}
+@media(max-width:720px){section[data-page]{padding-top:36px}section[data-page] h2{max-width:none}main{min-height:calc(100svh - 210px)}}
 </style>
 </head><body>
-<header id="top"><nav><a href="#about" data-id="Tentang">About</a><a href="#research" data-id="Riset">Research</a><a href="#journey" data-id="Linimasa">Timeline</a><a href="#publications" data-id="Publikasi">Publications</a><a href="#beyond" data-id="Di luar fisika">Beyond physics</a><a href="#profiles" data-id="Kontak">Connect</a></nav><div class="controls"><button id="theme" aria-label="Light mode" aria-pressed="false">☼</button><div class="lang"><button aria-pressed="true" lang="en">EN</button><button aria-pressed="false" lang="id">ID</button></div></div></header>
+<header id="top"><nav><a href="#top" data-id="Beranda">Home</a><a href="#journey" data-id="Linimasa">Timeline</a><a href="#publications" data-id="Publikasi">Publications</a><a href="#conferences" data-id="Konferensi">Conferences</a><a href="#beyond" data-id="Di luar fisika">Beyond physics</a><a href="#profiles" data-id="Kontak">Connect</a></nav><div class="controls"><button id="theme" aria-label="Light mode" aria-pressed="false">☼</button><div class="lang"><button aria-pressed="true" lang="en">EN</button><button aria-pressed="false" lang="id">ID</button></div></div></header>
 <main>
 <p id="status" role="status">Loading profile…</p>
 
@@ -189,20 +201,21 @@ h1{font:600 clamp(1.25rem,1.8vw,1.72rem)/1.25 Arial,sans-serif;letter-spacing:-.
 
 <section id="research" class="split"><h2 data-id="Minat riset">Research interests</h2><div></div></section>
 
-<section id="journey" class="split"><h2 data-id="Linimasa akademik">Academic timeline</h2><div class="edu"></div></section>
-<section id="publications" class="split"><h2 data-id="Publikasi pilihan">Selected publications</h2><div class=""></div></section>
+<section id="journey" class="split" data-page hidden><h2 data-id="Linimasa akademik">Academic timeline</h2><div class="edu"></div></section>
+<section id="publications" class="split" data-page hidden><h2 data-id="Publikasi pilihan">Selected publications</h2><div class=""></div></section>
 
-<section id="conferences" class="split"><h2 data-id="Konferensi">Conferences</h2><div class=""></div></section>
+<section id="conferences" class="split" data-page hidden><h2 data-id="Konferensi">Conferences</h2><div class=""></div></section>
 
 <section id="skills" class="split"><h2 data-id="Keahlian">Skills</h2><div class=""></div></section>
 
-<section id="beyond" class="split"><h2 data-id="Di luar fisika">Beyond physics</h2><div></div></section>
+<section id="beyond" class="split" data-page hidden><h2 data-id="Di luar fisika">Beyond physics</h2><div></div></section>
 <section id="profiles" class="split"><h2 data-id="Mari terhubung">Connect</h2><div class="profiles"></div></section></main>
 <footer><span></span><a href="#top" data-id="Kembali ke atas">Back to top</a></footer>
 
 <script>
 const canvas=document.querySelector('canvas'),c=canvas.getContext('2d');
 function draw(){
+if (!canvas.clientWidth || !canvas.clientHeight) return;
 const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio,2);
 canvas.width=w*d;canvas.height=h*d;
 c.scale(d,d);const mobile=matchMedia('(max-width:720px)').matches;
@@ -343,6 +356,34 @@ function render(profile, language) {
   }
 }
 
+// The four secondary views have stable links. Other hashes point into Home.
+function showView(move = true) {
+  const key = location.hash.slice(1);
+  const target = document.getElementById(key);
+  const page = target?.matches('main > section[data-page]') ? target : null;
+  for (const section of document.querySelectorAll('main > section')) {
+    section.hidden = page ? section !== page : section.hasAttribute('data-page');
+  }
+  const active = page ? key : key === 'profiles' ? key : 'top';
+  for (const link of document.querySelectorAll('nav a')) {
+    if (link.hash === '#' + active) link.setAttribute('aria-current',page || active === 'top' ? 'page' : 'location');
+    else link.removeAttribute('aria-current');
+  }
+  const home = select('footer a');
+  const indonesian = document.documentElement.lang === 'id';
+  home.textContent = page ? (indonesian ? 'Kembali ke beranda' : 'Back home') :
+    (indonesian ? 'Kembali ke atas' : 'Back to top');
+  document.title = select('h1').textContent + ' | ' +
+    (page ? page.querySelector('h2').textContent : select('.affiliation').textContent);
+  if (!move) return;
+  const destination = target?.matches('main > section') && !page ? target : null;
+  const focus = page || destination || select('h1');
+  focus.tabIndex = -1;
+  if (key) focus.focus({preventScroll:true});
+  if (destination) destination.scrollIntoView({behavior:'instant'});
+  else window.scrollTo({top:0,behavior:'instant'});
+}
+
 async function start() {
   const status = select('#status');
   try {
@@ -350,9 +391,13 @@ async function start() {
     if (!response.ok) throw Error(response.statusText);
     const profile = await response.json();
     render(profile, 'en');
-    for (const button of switches) button.onclick = () => render(profile, button.lang);
+    for (const button of switches) button.onclick = () => {
+      render(profile, button.lang);
+      showView(false);
+    };
     status.remove();
-    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    window.addEventListener('hashchange', () => showView());
+    showView();
   } catch (error) {
     status.textContent = location.protocol === 'file:'
       ? 'Open this folder with VS Code Live Server to load profile.json.'
