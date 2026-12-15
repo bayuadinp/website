@@ -195,7 +195,7 @@ nav{gap:clamp(16px,2vw,32px)}
 .links{margin-top:26px}
 .art{opacity:.83}
 
-#journey,#skills,#story{border-top:1px solid #829eb540}
+#journey,#skills,#story,#publications,#conferences{border-top:1px solid #829eb540}
 .stages .entry:target h3{color:#70efdc}
 .light .stages .entry:target h3{color:#006e66}
 @media(max-width:1000px){nav{gap:13px;font-size:.86rem}}
@@ -239,9 +239,14 @@ nav{gap:clamp(16px,2vw,32px)}
 .light .motion .caption{color:#314c5b}
 .light #playback{color:#006e66;background:#006e6615}
 @media(max-width:720px){.motion{position:relative;width:max-content;bottom:auto;margin:-9px auto 17px}}
+#research .section-links{display:flex;gap:12px 20px;flex-wrap:wrap;margin:22px 0 0;font-size:1rem}
+.section-links a{color:#70efdc;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.light .section-links a{color:#006e66}
+.section-links a:hover{text-decoration-thickness:2px}
+@media(max-width:720px){#research .section-links{margin:0 0 32px}}
 </style>
 </head><body>
-<header id="top"><nav><a href="#top" data-id="Beranda">Home</a><a href="#profile" data-id="Profil">Profile</a><a href="#research" data-id="Riset">Research</a><a href="#publications" data-id="Publikasi">Publications</a><a href="#conferences" data-id="Konferensi">Conferences</a><a href="#beyond" data-id="Di luar fisika">Beyond physics</a><a href="#profiles" data-id="Kontak">Connect</a></nav><div class="controls"><button id="theme" aria-label="Light mode" aria-pressed="false">☼</button><div class="lang"><button aria-pressed="true" lang="en">EN</button><button aria-pressed="false" lang="id">ID</button></div></div></header>
+<header id="top"><nav><a href="#top" data-id="Beranda">Home</a><a href="#profile" data-id="Profil">Profile</a><a href="#research" data-id="Riset">Research</a><a href="#beyond" data-id="Di luar fisika">Beyond physics</a><a href="#profiles" data-id="Kontak">Connect</a></nav><div class="controls"><button id="theme" aria-label="Light mode" aria-pressed="false">☼</button><div class="lang"><button aria-pressed="true" lang="en">EN</button><button aria-pressed="false" lang="id">ID</button></div></div></header>
 <main>
 <p id="status" role="status">Loading profile…</p>
 
@@ -250,7 +255,7 @@ nav{gap:clamp(16px,2vw,32px)}
 <div class="links"><a href="#profile" data-id="Tentang saya">About me</a><a href="#research" data-id="Riset saat ini">Current research</a></div></div><div class="art"><canvas aria-hidden="true"></canvas><canvas id="tracks" aria-hidden="true"></canvas></div><div class="motion"><div class="caption" data-id="Ilustrasi · Lintasan partikel">Illustration · Particle tracks</div><button type="button" id="playback" aria-label="Pause animation" data-playing="true"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="pause" d="M4 3h4v14H4zM12 3h4v14h-4z"/><path class="play" d="M5 2l13 8-13 8z"/></svg></button></div></section>
 
 
-<section id="research" class="split" data-page hidden><h2 data-id="Minat riset">Research interests</h2><div></div></section>
+<section id="research" class="split" data-page hidden><aside><h2 data-id="Minat riset">Research interests</h2><p class="section-links"><a href="#publications" data-id="Publikasi">Publications</a><a href="#conferences" data-id="Konferensi">Conferences</a></p></aside><div></div></section>
 <section id="highlights">
 <article><h2 data-id="Tentang saya">About me</h2><p id="aboutSummary"></p><a href="#profile" data-id="Baca profil lengkap">Read full profile</a></article>
 <article><h2 data-id="Minat riset">Research interests</h2><p id="researchSummary"></p><a href="#research" data-id="Jelajahi riset saya">Explore my research</a></article>
@@ -570,9 +575,7 @@ function showView(move = true) {
   const stages = ['theory','phenomenology','experiment'];
   const groups = {
     profile: ['about','journey','skills'],
-    research: ['story','research'],
-    publications: ['publications'],
-    conferences: ['conferences'],
+    research: ['research','story','publications','conferences'],
     beyond: ['beyond'],
     profiles: ['profiles']
   };
@@ -600,7 +603,7 @@ function showView(move = true) {
   const focus = document.getElementById(key === 'profile' ? 'about' : key) || select('h1');
   focus.tabIndex = -1;
   if (key) focus.focus({preventScroll:true});
-  if (stages.includes(key) || ['journey','skills','story'].includes(key)) focus.scrollIntoView({behavior:'instant',block:stages.includes(key) ? 'center' : 'start'});
+  if (stages.includes(key) || ['journey','skills','story','publications','conferences'].includes(key)) focus.scrollIntoView({behavior:'instant',block:stages.includes(key) ? 'center' : 'start'});
   else window.scrollTo({top:0,behavior:'instant'});
 }
 
