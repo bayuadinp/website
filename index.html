@@ -120,32 +120,55 @@ nav{font-size:clamp(.79rem,3.5vw,.95rem)}
 }
 
 
-h1{white-space:pre-line}
+h1{font:normal clamp(4rem,7.6vw,7.7rem)/1.05 Georgia,serif;letter-spacing:-.065em;margin-bottom:12px}
+.fullname{font-size:1.18rem;letter-spacing:.012em;margin-bottom:24px;color:#fbca96}
+h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.04em}
+.controls{display:flex;gap:14px;align-items:center}
+#theme{font-size:1.45rem;line-height:1;width:40px;height:40px;border-radius:50%;border:1px solid #ffffff45}
+#theme:hover{background:#81969933}
+#portrait{width:145px;height:165px;object-fit:cover;border-radius:12px;margin:24px 0}
+#profiles .profiles{gap:16px 24px}
+.profiles p{width:100%;margin-bottom:10px}
+#research h3{color:#70efdc}
+#research .entry p,#beyond p{line-height:1.7}
+#beyond h2{font-style:italic}
+#journey .stamp{margin-bottom:6px}
+#journey .entry h3{font-size:1.16rem}
+#journey .entry p{line-height:1.6}
+:focus-visible{outline:3px solid #ed996e;outline-offset:4px}
+html.light body{background:#f7faf9;color:#102938}
+.light .art{filter:invert(1) hue-rotate(175deg) saturate(1.35);opacity:.78}
+.light nav,.light .copy p,.light .split p,.light footer,.light .caption{color:#314c5b}
+.light .stamp,.light .eyebrow,.light h1 span,.light .profiles a,.light #research h3,.light nav a:hover{color:#006e66}
+.light .fullname{color:#914527}
+.light .links a:first-child,.light .lang [aria-pressed=true],.light .edu div:before{background:#07665e;color:white}
+.light header,.light .lang,.light #theme,.light section:not(.hero),.light footer,.light .edu{border-color:#b6ccca}
+@media(min-width:851px) and (max-width:1040px){nav{gap:14px;font-size:.88rem}}
+@media(max-width:720px){h1{font-size:clamp(2.7rem,12vw,5rem)}.fullname{font-size:1rem;margin-bottom:16px}.controls{gap:10px}#theme{height:34px;width:34px}.links{flex-wrap:wrap}.links a{padding:10px 14px}.art{margin-top:0}.split{overflow-wrap:anywhere}}
+
 </style>
 </head><body>
-<header id="top"><nav><a href="#about" data-id="Tentang">About</a><a href="#research" data-id="Riset">Research</a><a href="#experience" data-id="Pengalaman">Experience</a><a href="#education" data-id="Pendidikan">Education</a><a href="#publications" data-id="Publikasi">Publications</a><a href="#profiles" data-id="Profil ilmiah">Profiles</a></nav><div class="lang"><button aria-pressed="true" lang="en">EN</button><button aria-pressed="false" lang="id">ID</button></div></header>
+<header id="top"><nav><a href="#about" data-id="Tentang">About</a><a href="#research" data-id="Riset">Research</a><a href="#journey" data-id="Perjalanan">Journey</a><a href="#publications" data-id="Publikasi">Publications</a><a href="#beyond" data-id="Di luar fisika">Beyond physics</a><a href="#profiles" data-id="Kontak">Connect</a></nav><div class="controls"><button id="theme" aria-label="Light mode" aria-pressed="false">☼</button><div class="lang"><button aria-pressed="true" lang="en">EN</button><button aria-pressed="false" lang="id">ID</button></div></div></header>
 <main>
 <p id="status" role="status">Loading profile…</p>
 
-<section class="hero"><div class="copy"><div class="eyebrow"></div><h1></h1>
+<section class="hero"><div class="copy"><div class="eyebrow"></div><h1></h1><div class="fullname"></div>
 <p></p>
-<div class="links"><a href="#research" data-id="Lihat riset">Explore research</a></div></div><div class="art"><canvas aria-hidden="true"></canvas></div><div class="caption" data-id="Ilustrasi · Lintasan partikel">Illustration · Particle tracks</div></section>
+<div class="links"><a href="#research" data-id="Lihat riset">Explore research</a><a href="#journey" data-id="Perjalanan saya">My journey</a></div></div><div class="art"><canvas aria-hidden="true"></canvas></div><div class="caption" data-id="Ilustrasi · Lintasan partikel">Illustration · Particle tracks</div></section>
 
-<section id="about" class="split"><h2 data-id="Tentang saya">About me</h2><div></div></section>
+<section id="about" class="split"><aside><h2 data-id="Tentang saya">About me</h2><img id="portrait" hidden alt=""></aside><div></div></section>
 
-<section id="research" class="split"><h2 data-id="Riset">Research</h2><div></div></section>
+<section id="research" class="split"><h2 data-id="Minat riset">Research interests</h2><div></div></section>
 
-<section id="experience" class="split"><h2 data-id="Pengalaman">Experience</h2><div class="edu"></div></section>
-
-<section id="education" class="split"><h2 data-id="Pendidikan">Education</h2><div class="edu"></div></section>
-
+<section id="journey" class="split"><h2 data-id="Perjalanan akademik">Academic journey</h2><div class="edu"></div></section>
 <section id="publications" class="split"><h2 data-id="Publikasi pilihan">Selected publications</h2><div class=""></div></section>
 
 <section id="conferences" class="split"><h2 data-id="Konferensi">Conferences</h2><div class=""></div></section>
 
 <section id="skills" class="split"><h2 data-id="Keahlian">Skills</h2><div class=""></div></section>
 
-<section id="profiles" class="split"><h2 data-id="Profil ilmiah">Academic profiles</h2><div class="profiles"></div></section></main>
+<section id="beyond" class="split"><h2 data-id="Di luar fisika">Beyond physics</h2><div></div></section>
+<section id="profiles" class="split"><h2 data-id="Mari terhubung">Connect</h2><div class="profiles"></div></section></main>
 <footer><span></span><a href="#top" data-id="Kembali ke atas">Back to top</a></footer>
 
 <script>
@@ -192,6 +215,28 @@ new ResizeObserver(draw).observe(canvas);
 
 const select = selector => document.querySelector(selector);
 const switches = document.querySelectorAll('.lang button');
+const theme = select('#theme');
+function setLight(on) {
+  document.documentElement.classList.toggle('light',on);
+  theme.setAttribute('aria-pressed', String(on));
+  theme.textContent = on ? '☾' : '☼';
+}
+try { setLight(localStorage.getItem('bayuTheme') === 'light'); } catch {}
+theme.onclick = () => {
+  const light = !document.documentElement.classList.contains('light');
+  setLight(light);
+  try { localStorage.setItem('bayuTheme', light ? 'light' : 'dark'); } catch {}
+};
+function timeline(profile) {
+  const dateKey = row => {
+    const date = row.date.en || row.date;
+    const start = date.split('–')[0].trim();
+    const year = Number(date.match(/[0-9]{4}/)?.[0] || 0);
+    const month = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ').indexOf(start.slice(0,3))+1;
+    return year * 12 + month;
+  };
+  return [...profile.experience,...profile.education].sort((a,b)=>dateKey(b)-dateKey(a));
+}
 const fixed = Array.from(document.querySelectorAll('[data-id]'), element => ({
   element, en: element.textContent, id: element.dataset.id
 }));
@@ -209,7 +254,15 @@ function render(profile, language) {
   for (const item of fixed) item.element.textContent = translate(item);
   for (const button of switches) button.setAttribute('aria-pressed', button.lang === language);
   document.title = profile.name.join(' ') + ' | ' + translate(profile.field);
-  select('h1').textContent = profile.name.join('\n');
+  theme.setAttribute('aria-label', language === 'en' ? 'Light mode' : 'Mode terang');
+  select('h1').textContent = translate(profile.greeting || profile.name.join(' ')).replace(/[.]$/, '');
+  select('.fullname').textContent = profile.name.join(' ');
+  const photo = select('#portrait');
+  if (profile.photo) {
+    photo.src = profile.photo;
+    photo.alt = profile.name.join(' ');
+    photo.hidden = false;
+  }
   add(select('h1'), 'span', '.');
   select('footer span').textContent = '© ' + profile.name.join(' ');
   select('.eyebrow').textContent = translate(profile.field);
@@ -217,7 +270,15 @@ function render(profile, language) {
   for (const section of document.querySelectorAll('section[id]')) {
     const container = section.querySelector('div');
     container.replaceChildren();
-    for (const item of profile[section.id]) {
+    if (section.id === 'profiles') {
+      if (profile.contact) add(container, 'p', profile.contact);
+      if (profile.email) {
+        const mail = add(container, 'a', profile.email);
+        mail.href = 'mailto:' + profile.email;
+      }
+    }
+    const items = section.id === 'journey' ? timeline(profile) : profile[section.id] || [];
+    for (const item of items) {
       if (item.url && section.id === 'profiles') {
         const url = new URL(item.url);
         if (url.protocol !== 'https:') continue;
@@ -227,7 +288,7 @@ function render(profile, language) {
         link.rel = 'noopener noreferrer';
       } else if (item.title) {
         const row = add(container, 'div', null, 'entry');
-        add(row, 'span', item.date, 'stamp');
+        if (item.date) add(row, 'span', item.date, 'stamp');
         add(row, 'h3', item.title);
         add(row, 'p', item.description);
       } else {
